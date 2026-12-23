@@ -441,7 +441,7 @@ html[dir="rtl"] .search-row { padding: 10px 18px 10px 12px; }
         <a href="#learn" data-i18n="nav.learn">Learn SAP FI</a>
         <a href="#practice" data-i18n="nav.practice">Practice</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
-        <a class="btn btn-amber nav-cv" href="Saleh_Salama_CV.pdf?v=20261223fi" target="_blank" rel="noopener" data-cv>
+        <a class="btn btn-amber nav-cv" href="Saleh_Salama_CV.pdf?v=20261223fi100" target="_blank" rel="noopener" data-cv>
           <span data-i18n="nav.cv">Download CV</span> <span class="ico" data-icon="download"></span>
         </a>
       </nav>
@@ -451,7 +451,7 @@ html[dir="rtl"] .search-row { padding: 10px 18px 10px 12px; }
         <button class="lang-btn" id="lang-toggle" type="button" data-i18n-aria="nav.langLabel" aria-label="Switch to Arabic">
           <span class="ico" data-icon="globe"></span><span data-i18n="nav.lang">العربية</span>
         </button>
-        <a class="btn btn-amber head-cv" href="Saleh_Salama_CV.pdf?v=20261223fi" target="_blank" rel="noopener" data-cv>
+        <a class="btn btn-amber head-cv" href="Saleh_Salama_CV.pdf?v=20261223fi100" target="_blank" rel="noopener" data-cv>
           <span data-i18n="nav.cv">Download CV</span> <span aria-hidden="true">↓</span>
         </a>
         <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-i18n-aria="nav.menu" aria-label="Open menu"><span class="ico" data-icon="menu"></span></button>
@@ -478,7 +478,7 @@ html[dir="rtl"] .search-row { padding: 10px 18px 10px 12px; }
           <p class="hero-skills" data-i18n="hero.skills">SAP FI/CO · G/L Accounting · Accounts Payable · Accounts Receivable · Asset Accounting · Cost &amp; Profit Centers · SAP Joule</p>
           <div class="hero-btns">
             <a class="btn btn-amber" href="#about" data-i18n="hero.explore">Explore my work</a>
-            <a class="btn btn-outline" href="Saleh_Salama_CV.pdf?v=20261223fi" target="_blank" rel="noopener" data-cv><span data-i18n="hero.cv">Download CV</span> <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-outline" href="Saleh_Salama_CV.pdf?v=20261223fi100" target="_blank" rel="noopener" data-cv><span data-i18n="hero.cv">Download CV</span> <span aria-hidden="true">↓</span></a>
             <a class="btn btn-green" href="#contact" data-i18n="hero.contact">Get in touch</a>
           </div>
         </div>
@@ -665,7 +665,7 @@ const SITE = {
   phone: '+20 109 861 6397',
   whatsapp: 'https://wa.me/201098616397',
   linkedin: 'https://www.linkedin.com/in/saleh-salama-7b97b9352',
-  cv: 'Saleh_Salama_CV.pdf?v=20261223fi',
+  cv: 'Saleh_Salama_CV.pdf?v=20261223fi100',
   /* Contact form: create a free form at https://formspree.io and paste its id
      here (the part after /f/ in the form URL, e.g. 'xyzabcde').
      While it stays 'YOUR_FORM_ID', the form opens the visitor's email app instead. */
@@ -801,7 +801,7 @@ const I18N = {
       kicker: 'Courses & certificates',
       title: 'Training and certificates',
       items: [
-        { title: 'SAP Certified - SAP S/4HANA Cloud Private Edition - Financial Accounting', issuer: 'SAP · Verify on Credly', year: '2026', url: 'https://www.credly.com/badges/3605d577-b5d3-41c0-873a-84513b3c932e' },
+        { title: 'SAP Certified - SAP S/4HANA Cloud Private Edition - Financial Accounting', scoreLabel: 'System-based assessment', issuer: 'SAP · Verify on Credly', year: '2026', url: 'https://www.credly.com/badges/3605d577-b5d3-41c0-873a-84513b3c932e' },
         { title: 'SAP Certified – Joule Studio Developer', issuer: 'SAP · Verify on Credly', year: '2026', url: 'https://www.credly.com/badges/d6624376-d9f0-4822-a007-75fd29853ac0/public_url' },
         { title: 'SAP FI/CO Training', issuer: 'NTI (National Telecommunication Institute) Scholarship, Cairo', year: '2026' },
         { title: 'SAP FI Course', issuer: 'Jupiter Company', year: '2026' },
@@ -992,7 +992,7 @@ const I18N = {
       kicker: 'الكورسات والشهادات',
       title: 'التدريب والشهادات',
       items: [
-        { title: 'SAP Certified - SAP S/4HANA Cloud Private Edition - Financial Accounting', issuer: 'SAP · تحقق من الشهادة على Credly', year: '2026', url: 'https://www.credly.com/badges/3605d577-b5d3-41c0-873a-84513b3c932e' },
+        { title: 'SAP Certified - SAP S/4HANA Cloud Private Edition - Financial Accounting', scoreLabel: 'التقييم العملي على نظام SAP', issuer: 'SAP · تحقق من الشهادة على Credly', year: '2026', url: 'https://www.credly.com/badges/3605d577-b5d3-41c0-873a-84513b3c932e' },
         { title: 'SAP Certified – Joule Studio Developer', issuer: 'SAP · تحقق من الشهادة على Credly', year: '2026', url: 'https://www.credly.com/badges/d6624376-d9f0-4822-a007-75fd29853ac0/public_url' },
         { title: 'تدريب SAP FI/CO', issuer: 'منحة NTI (المعهد القومي للاتصالات)، القاهرة', year: '2026' },
         { title: 'كورس SAP FI', issuer: 'شركة Jupiter', year: '2026' },
@@ -1250,6 +1250,7 @@ const I18N = {
         <span class="cert-year">${esc(c.year)}</span>
         <div class="cert-badge">${icon('award')}</div>
         <h3>${esc(c.title)}</h3>
+        ${c.scoreLabel ? `<p style="margin:10px 0;line-height:1.55"><strong dir="ltr" style="color:#ffd385;font-size:21px">100%</strong> <span>${esc(c.scoreLabel)}</span><br><bdi dir="ltr">C_TS4FI_2601</bdi></p>` : ''}
         ${c.issuer ? (c.url ? `<p><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.issuer)}</a></p>` : `<p>${esc(c.issuer)}</p>`) : ''}
       </article>`).join('');
   }

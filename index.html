@@ -119,7 +119,7 @@ p { margin: 0; }
 .brand-txt small { font: 700 10.5px/1.3 'Montserrat', sans-serif; letter-spacing: 1.5px; color: var(--amber-dk); }
 
 .nav { display: flex; align-items: center; gap: 4px; margin-inline-start: auto; }
-.nav a:not(.btn) { padding: 10px 11px; border-radius: 10px; text-decoration: none; font: 600 14.5px/1 var(--body); color: var(--ink); position: relative; white-space: nowrap; }
+.nav a:not(.btn) { padding: 10px 7px; border-radius: 10px; text-decoration: none; font: 600 14.5px/1 var(--body); color: var(--ink); position: relative; white-space: nowrap; }
 .nav a:not(.btn):hover { color: var(--royal); }
 .nav a.active { color: var(--royal); }
 .nav a.active::after { content: ''; position: absolute; inset-inline: 11px; bottom: 2px; height: 3px; border-radius: 3px; background: var(--amber); }
@@ -132,17 +132,17 @@ html[lang="ar"] .lang-btn { font-family: 'Inter', sans-serif; }
 .head-cv { min-height: 44px; padding: 10px 18px; font-size: 14px; }
 .menu-btn { display: none; }
 
-@media (max-width: 1180px) {
+@media (max-width: 1220px) {
   .head-cv { display: none; }
   .nav a:not(.btn) { padding: 10px 8px; font-size: 14px; }
   .nav a.active::after { inset-inline: 8px; }
 }
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .menu-btn { display: inline-grid; }
   .header-tools { margin-inline-start: auto; }
   .nav { position: absolute; top: var(--header-h); inset-inline: 0; flex-direction: column; align-items: stretch; gap: 2px; padding: 12px 20px 20px; background: #fff; box-shadow: 0 18px 30px rgba(11, 30, 74, .12); border-top: 1px solid var(--line); display: none; }
-  .nav.open { display: flex; }
-  .nav a:not(.btn) { padding: 14px 10px; font-size: 16px; }
+  .nav.open { display: flex; max-height: calc(100dvh - var(--header-h)); overflow-y: auto; }
+  .nav a:not(.btn) { flex-shrink: 0; padding: 14px 10px; font-size: 16px; }
   .nav a.active::after { display: none; }
   .nav-cv { display: inline-flex; margin-top: 10px; }
 }
@@ -211,6 +211,67 @@ html[lang="ar"] .kicker { letter-spacing: 0; font-family: var(--head); font-size
 /* fade-in on scroll */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: none; }
+
+/* ======================= PROJECTS ======================= */
+#projects h2 { margin-bottom: 28px; line-height: 1.28; }
+.fi-case { --pad: clamp(20px, 3vw, 38px); display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; gap: var(--pad); padding: var(--pad); background: #fff; border-radius: 22px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.fi-copy .kicker { color: var(--royal); font: 800 13px/1.5 'Montserrat', sans-serif; letter-spacing: 1px; }
+.fi-copy .kicker span { color: var(--amber-dk); margin-inline: 5px; }
+[dir="rtl"] .fi-copy .kicker { text-align: right; }
+.fi-copy h3 { font-size: clamp(22px, 2.1vw, 28px); line-height: 1.35; color: var(--navy); }
+.fi-intro { margin-top: 12px; }
+.fi-copy ul { padding-inline-start: 20px; margin-block: 18px 24px; color: var(--muted); font-size: 15px; }
+.fi-copy li + li { margin-top: 12px; }
+.fi-copy li::marker { color: var(--amber-dk); }
+.fi-copy strong { display: block; color: var(--navy); font-size: 16px; }
+.fi-action { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px; color: var(--muted); }
+.fi-action .btn { line-height: 1.45; }
+.fi-results { background: linear-gradient(145deg, var(--navy), #153885); border-radius: var(--radius); padding: clamp(20px, 2.4vw, 32px); color: white; }
+.fi-results h4 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; font: 700 18px/1.5 var(--head); }
+.fi-results h4 small { color: var(--amber); font-size: 14px; flex: none; }
+.fi-results dl { margin: 0; }
+.fi-results dl > div { display: flex; justify-content: space-between; align-items: center; gap: 14px; border-top: 1px solid #ffffff35; padding-top: 22px; margin-top: 22px; }
+.fi-results dt { font-weight: 600; }
+.fi-results dt small { display: block; font-size: 13px; color: #d1defd; font-weight: 400; }
+.fi-results dd { flex: none; margin: 0; font: 800 clamp(22px, 2vw, 28px)/1.3 'Montserrat', sans-serif; font-variant-numeric: tabular-nums; }
+.fi-journal { grid-column: 1 / -1; border-top: 1px solid var(--line); }
+.fi-journal summary { cursor: pointer; color: var(--royal); padding-top: 20px; font-weight: 700; }
+.fi-journal summary span { margin-inline-start: 6px; }
+.fi-scroll { overflow-x: auto; margin-top: 18px; }
+.fi-journal table { width: 100%; border-collapse: collapse; color: var(--navy); font-size: 15px; }
+.fi-journal :is(th,td) { text-align: start; padding: 12px; border-bottom: 1px solid var(--line); }
+.fi-journal thead { background: var(--bg-alt); }
+.fi-journal tr > :last-child { text-align: end; font-variant-numeric: tabular-nums; }
+.fi-journal p { font-weight: 700; color: var(--navy); margin-top: 16px; text-align: end; }
+@media (max-width: 900px) {
+  .fi-case { grid-template-columns: 1fr; }
+  .fi-results dl > div { margin-top: 14px; padding-top: 14px; }
+}
+@media (max-width: 560px) {
+  .fi-action { flex-direction: column; align-items: stretch; text-align: center; }
+  .fi-results h4 { flex-wrap: wrap; gap: 4px 10px; }
+}
+@media (max-width: 640px) {
+  .fi-journal thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .fi-journal :is(table, tbody) { display: block; }
+  .fi-journal tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-bottom: 10px; }
+  .fi-journal td:last-child { grid-row: 1; grid-column: 2; font-weight: 700; }
+  .fi-journal :is(th,td) { border: 0; padding: 7px 8px; font-size: 14px; }
+  .fi-journal :is(th,td:last-child) { background: var(--bg-alt); }
+  .fi-journal td:not(:last-child) { grid-column: 1 / -1; display: flex; gap: 12px; }
+  .fi-journal td::before { color: var(--muted); min-width: 44px; }
+  .fi-journal td:nth-child(2)::before { content: 'Debit'; }
+  .fi-journal td:nth-child(3)::before { content: 'Credit'; }
+  .fi-journal td:last-child::after { content: ' EGP'; }
+  [dir="rtl"] .fi-journal td:nth-child(2)::before { content: 'مدين'; }
+  [dir="rtl"] .fi-journal td:nth-child(3)::before { content: 'دائن'; }
+  [dir="rtl"] .fi-journal td:last-child::after { content: ' جنيه'; }
+}
+@media (max-width: 380px) {
+  .fi-results dl > div { flex-direction: column; align-items: start; gap: 5px; }
+  .fi-copy .kicker { letter-spacing: 0; font-size: 12px; }
+  .fi-copy .kicker span { margin-inline: 2px; }
+}
 
 /* ======================= ABOUT ======================= */
 .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
@@ -438,6 +499,7 @@ html[dir="rtl"] .search-row { padding: 10px 18px 10px 12px; }
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#experience" data-i18n="nav.experience">Experience</a>
         <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
         <a href="#learn" data-i18n="nav.learn">Learn SAP FI</a>
         <a href="#practice" data-i18n="nav.practice">Practice</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -535,6 +597,56 @@ html[dir="rtl"] .search-row { padding: 10px 18px 10px 12px; }
       </div>
     </section>
 
+    <!-- ======================= PROJECTS ======================= -->
+    <section class="section alt" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <h2 id="projects-title" data-i18n="projects.title">Projects &amp; Case Studies</h2>
+        <article class="fi-case" aria-labelledby="case-title">
+          <div class="fi-copy">
+            <p class="kicker" dir="ltr">SAP FI <span aria-hidden="true">/</span> MM–FI <span aria-hidden="true">/</span> SD–FI</p>
+            <h3 id="case-title" data-i18n="projects.name">From goods receipt to month-end close</h3>
+            <p class="fi-intro" data-i18n="projects.intro">In this fictional trading scenario, I traced six expected SAP FI entries for a company that bought 100 units, paid its supplier and sold 60 units on credit for USD 1,200.</p>
+            <ul>
+              <li><strong data-i18n="projects.flow">Purchasing and sales</strong> <span data-i18n="projects.flowText">I mapped the MM–FI and SD–FI postings and checked that the receipt and supplier invoice cleared the GR/IR balance.</span></li>
+              <li><strong data-i18n="projects.fx">Foreign currency valuation</strong> <span data-i18n="projects.fxText">I calculated the gain on the open invoice as the rate rose from 50 to 51 EGP per USD. I also outlined how to investigate a canceled valuation job in SAP Fiori.</span></li>
+              <li><strong data-i18n="projects.excel">Excel reconciliation</strong> <span data-i18n="projects.excelText">I outlined how to use XLOOKUP and a PivotTable to flag a discrepancy of EGP 5,000 if the supplier invoiced only 90 of the 100 units received.</span></li>
+            </ul>
+            <div class="fi-action">
+              <a class="btn btn-amber" href="SAP_FI_Case.pdf" download="SAP_FI_Case.pdf" aria-describedby="case-file">
+                <span class="ico" data-icon="download" aria-hidden="true"></span><span data-i18n="projects.download">Download project</span>
+              </a>
+              <small id="case-file" data-i18n="projects.file">PDF · 1 page · English</small>
+            </div>
+          </div>
+          <div class="fi-results">
+            <h4><span data-i18n="projects.results">Month-end figures</span> <small data-i18n="projects.currency">EGP</small></h4>
+            <dl>
+              <div><dt><span data-i18n="projects.stock">Closing inventory</span><small data-i18n="projects.stockCalc">40 units × 500</small></dt><dd>20,000</dd></div>
+              <div><dt><span data-i18n="projects.profit">Gross profit</span><small data-i18n="projects.profitCalc">60,000 in sales less 30,000 in costs</small></dt><dd>30,000</dd></div>
+              <div><dt><span data-i18n="projects.gain">Unrealized FX gain</span><small data-i18n="projects.gainCalc">Separate from gross profit</small></dt><dd>1,200</dd></div>
+            </dl>
+          </div>
+          <details class="fi-journal">
+            <summary><span data-i18n="projects.journal">Six expected journal entries</span></summary>
+            <div class="fi-scroll" tabindex="0" role="region" data-i18n-aria="projects.journal" aria-label="Six expected journal entries">
+              <table>
+                <thead><tr><th scope="col" data-i18n="projects.event">Transaction</th><th scope="col" data-i18n="projects.debit">Debit</th><th scope="col" data-i18n="projects.credit">Credit</th><th scope="col" data-i18n="projects.amount">EGP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row" data-i18n="projects.entries.0.0">Goods receipt</th><td data-i18n="projects.entries.0.1">Inventory</td><td data-i18n="projects.entries.0.2">GR/IR</td><td>50,000</td></tr>
+                  <tr><th scope="row" data-i18n="projects.entries.1.0">Supplier invoice</th><td data-i18n="projects.entries.1.1">GR/IR</td><td data-i18n="projects.entries.1.2">Supplier payable</td><td>50,000</td></tr>
+                  <tr><th scope="row" data-i18n="projects.entries.2.0">Supplier payment</th><td data-i18n="projects.entries.2.1">Supplier payable</td><td data-i18n="projects.entries.2.2">Bank</td><td>50,000</td></tr>
+                  <tr><th scope="row" data-i18n="projects.entries.3.0">Goods issue</th><td data-i18n="projects.entries.3.1">Cost of goods sold</td><td data-i18n="projects.entries.3.2">Inventory</td><td>30,000</td></tr>
+                  <tr><th scope="row" data-i18n="projects.entries.4.0">Customer invoice</th><td data-i18n="projects.entries.4.1">Customer receivable</td><td data-i18n="projects.entries.4.2">Sales revenue</td><td>60,000</td></tr>
+                  <tr><th scope="row" data-i18n="projects.entries.5.0">FX valuation</th><td data-i18n="projects.entries.5.1">Receivables valuation adjustment</td><td data-i18n="projects.entries.5.2">Unrealized FX gain</td><td>1,200</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p data-i18n="projects.balance">Total debits = total credits = EGP 241,200</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
     <!-- ======================= 7. COURSES & CERTIFICATES ======================= -->
     <section class="section navy" id="courses">
       <div class="wrap">
@@ -622,6 +734,7 @@ html[dir="rtl"] .search-row { padding: 10px 18px 10px 12px; }
           <a href="#about" data-i18n="nav.about">About</a>
           <a href="#experience" data-i18n="nav.experience">Experience</a>
           <a href="#skills" data-i18n="nav.skills">Skills</a>
+          <a href="#projects" data-i18n="nav.projects">Projects</a>
           <a href="#learn" data-i18n="nav.learn">Learn SAP FI</a>
           <a href="#practice" data-i18n="nav.practice">Practice</a>
           <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -709,7 +822,7 @@ const I18N = {
     },
     brand: { name: 'Saleh Salama', sub: 'FINANCE × SAP' },
     nav: {
-      home: 'Home', about: 'About', experience: 'Experience', skills: 'Skills',
+      home: 'Home', about: 'About', experience: 'Experience', skills: 'Skills', projects: 'Projects',
       learn: 'Learn SAP FI', practice: 'Practice', contact: 'Contact',
       cv: 'Download CV', search: 'Search the site', menu: 'Open menu', lang: 'العربية', langLabel: 'Switch to Arabic'
     },
@@ -795,6 +908,65 @@ const I18N = {
         { icon: 'monitor', title: 'Tools', items: ['SAP GUI', 'Microsoft Excel', 'Microsoft Word'] },
         { icon: 'chat',    title: 'Soft skills', items: ['Client service', 'Communication', 'Teamwork'] },
         { icon: 'globe',   title: 'Languages', items: ['Arabic (native)', 'English (intermediate)'] }
+      ]
+    },
+    projects: {
+      title: "Projects & Case Studies",
+      name: "From goods receipt to month-end close",
+      intro: "In this fictional trading scenario, I traced six expected SAP FI entries for a company that bought 100 units, paid its supplier and sold 60 units on credit for USD 1,200.",
+      flow: "Purchasing and sales",
+      flowText: "I mapped the MM–FI and SD–FI postings and checked that the receipt and supplier invoice cleared the GR/IR balance.",
+      fx: "Foreign currency valuation",
+      fxText: "I calculated the gain on the open invoice as the rate rose from 50 to 51 EGP per USD. I also outlined how to investigate a canceled valuation job in SAP Fiori.",
+      excel: "Excel reconciliation",
+      excelText: "I outlined how to use XLOOKUP and a PivotTable to flag a discrepancy of EGP 5,000 if the supplier invoiced only 90 of the 100 units received.",
+      download: "Download project",
+      file: "PDF · 1 page · English",
+      results: "Month-end figures",
+      currency: "EGP",
+      stock: "Closing inventory",
+      stockCalc: "40 units × 500",
+      profit: "Gross profit",
+      profitCalc: "60,000 in sales less 30,000 in costs",
+      gain: "Unrealized FX gain",
+      gainCalc: "Separate from gross profit",
+      journal: "Six expected journal entries",
+      event: "Transaction",
+      debit: "Debit",
+      credit: "Credit",
+      amount: "EGP",
+      balance: "Total debits = total credits = EGP 241,200",
+      entries: [
+        [
+          "Goods receipt",
+          "Inventory",
+          "GR/IR"
+        ],
+        [
+          "Supplier invoice",
+          "GR/IR",
+          "Supplier payable"
+        ],
+        [
+          "Supplier payment",
+          "Supplier payable",
+          "Bank"
+        ],
+        [
+          "Goods issue",
+          "Cost of goods sold",
+          "Inventory"
+        ],
+        [
+          "Customer invoice",
+          "Customer receivable",
+          "Sales revenue"
+        ],
+        [
+          "FX valuation",
+          "Receivables valuation adjustment",
+          "Unrealized FX gain"
+        ]
       ]
     },
     courses: {
@@ -900,7 +1072,7 @@ const I18N = {
     },
     brand: { name: 'صالح سلامة', sub: 'FINANCE × SAP' },
     nav: {
-      home: 'الرئيسية', about: 'نبذة عني', experience: 'الخبرات', skills: 'المهارات',
+      home: 'الرئيسية', about: 'نبذة عني', experience: 'الخبرات', skills: 'المهارات', projects: 'المشروعات',
       learn: 'تعلّم SAP FI', practice: 'تدريب عملي', contact: 'تواصل',
       cv: 'تحميل السيرة الذاتية', search: 'ابحث في الموقع', menu: 'فتح القائمة', lang: 'English', langLabel: 'Switch to English'
     },
@@ -986,6 +1158,65 @@ const I18N = {
         { icon: 'monitor', title: 'الأدوات', items: ['SAP GUI', 'Microsoft Excel', 'Microsoft Word'] },
         { icon: 'chat',    title: 'المهارات الشخصية', items: ['خدمة العملاء', 'التواصل', 'العمل الجماعي'] },
         { icon: 'globe',   title: 'اللغات', items: ['العربية (اللغة الأم)', 'الإنجليزية (مستوى متوسط)'] }
+      ]
+    },
+    projects: {
+      title: "المشروعات ودراسات الحالة",
+      name: "من استلام البضاعة إلى الإقفال الشهري",
+      intro: "تتبّعت ستة قيود محاسبية متوقعة في SAP FI لشركة تجارية افتراضية اشترت 100 وحدة، وسدّدت مستحقات المورّد، ثم باعت 60 وحدة بالأجل مقابل 1,200 دولار.",
+      flow: "المشتريات والمبيعات",
+      flowText: "ربطت حركات المشتريات والمبيعات بالقيود المالية عبر تكامل MM–FI وSD–FI، وتحقّقت من تصفير رصيد حساب GR/IR بعد مطابقة الاستلام مع فاتورة المورّد.",
+      fx: "تقييم العملات الأجنبية",
+      fxText: "حسبت مكسب فرق العملة على فاتورة العميل المفتوحة مع ارتفاع سعر الدولار من 50 إلى 51 جنيهًا. ووضعت خطوات لفحص سبب إلغاء مهمة التقييم في SAP Fiori.",
+      excel: "المطابقة في Excel",
+      excelText: "اقترحت استخدام XLOOKUP وجدول محوري (PivotTable) لكشف فرق بقيمة 5,000 جنيه إذا أصدر المورّد فاتورة بـ90 وحدة فقط من أصل 100 وحدة مستلمة.",
+      download: "تحميل المشروع",
+      file: "PDF · صفحة واحدة بالإنجليزية",
+      results: "أرقام الإقفال الشهري",
+      currency: "جنيه مصري",
+      stock: "مخزون آخر المدة",
+      stockCalc: "40 وحدة × 500 جنيه",
+      profit: "مجمل الربح",
+      profitCalc: "مبيعات 60,000 ناقص تكلفة مبيعات 30,000",
+      gain: "مكسب فرق العملة غير المحقّق",
+      gainCalc: "يُسجّل بشكل منفصل عن مجمل الربح",
+      journal: "القيود المحاسبية الستة المتوقعة",
+      event: "العملية",
+      debit: "مدين",
+      credit: "دائن",
+      amount: "جنيه",
+      balance: "إجمالي المدين = إجمالي الدائن = 241,200 جنيه",
+      entries: [
+        [
+          "استلام البضاعة",
+          "المخزون",
+          "GR/IR"
+        ],
+        [
+          "فاتورة المورّد",
+          "GR/IR",
+          "حساب المورّد"
+        ],
+        [
+          "سداد المورّد",
+          "حساب المورّد",
+          "البنك"
+        ],
+        [
+          "صرف البضاعة",
+          "تكلفة البضاعة المباعة",
+          "المخزون"
+        ],
+        [
+          "فاتورة العميل",
+          "حساب العميل",
+          "إيرادات المبيعات"
+        ],
+        [
+          "تقييم العملة",
+          "تعديل تقييم أرصدة العملاء",
+          "مكسب فرق العملة غير المحقّق"
+        ]
       ]
     },
     courses: {
@@ -1458,7 +1689,7 @@ const I18N = {
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
 
   const navLinks = $$('#nav a[href^="#"]');
-  const sectionIds = ['home', 'about', 'experience', 'skills', 'learn', 'practice', 'contact'];
+  const sectionIds = ['home', 'about', 'experience', 'skills', 'projects', 'learn', 'practice', 'contact'];
   // map sections without their own nav link to the nearest one
   const navFor = { courses: 'skills' };
   if ('IntersectionObserver' in window) {
@@ -1502,7 +1733,9 @@ const I18N = {
     index = [
       sec('nav.home', 'home'), sec('nav.about', 'about'), sec('nav.experience', 'experience'),
       { label: t('education.kicker') + ': ' + t('education.degree'), kind: t('search.section'), id: 'education' },
-      sec('nav.skills', 'skills'), sec('courses.kicker', 'courses'), sec('nav.learn', 'learn'),
+      sec('nav.skills', 'skills'),
+      { ...sec('projects.title', 'projects'), extra: $('#projects').textContent + ' ' + I18N.en.projects.title + ' ' + I18N.ar.projects.title },
+      sec('courses.kicker', 'courses'), sec('nav.learn', 'learn'),
       sec('nav.practice', 'practice'), sec('nav.contact', 'contact'),
       ...TCODES.map((r) => ({ label: r.code + ' — ' + t('tcodes')[r.code], extra: I18N.en.tcodes[r.code], kind: t('search.tcode'), id: 'learn', code: r.code })),
       ...t('skills.groups').map((g) => ({ label: g.title, extra: g.items.join(' '), kind: t('search.skill'), id: 'skills' })),
@@ -1515,7 +1748,7 @@ const I18N = {
     const q = sq.value.trim().toLowerCase();
     const list = q
       ? index.filter((r) => (r.label + ' ' + (r.extra || '')).toLowerCase().includes(q) || (r.code && r.code.replace('-', '').toLowerCase().includes(q.replace('-', '')))).slice(0, 12)
-      : index.slice(0, 9);
+      : index.slice(0, 10);
     results.innerHTML = list.length
       ? list.map((r, i) => `<li><button type="button" data-i="${index.indexOf(r)}"><span>${esc(r.label)}</span><small>${esc(r.kind)}</small></button></li>`).join('')
       : `<li class="none">${esc(t('search.empty'))}</li>`;

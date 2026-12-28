@@ -137,7 +137,7 @@ html[lang="ar"] .lang-btn { font-family: 'Inter', sans-serif; }
   .nav a:not(.btn) { padding: 10px 8px; font-size: 14px; }
   .nav a.active::after { inset-inline: 8px; }
 }
-@media (max-width: 1100px) {
+@media (max-width: 1190px) {
   .menu-btn { display: inline-grid; }
   .header-tools { margin-inline-start: auto; }
   .nav { position: absolute; top: var(--header-h); inset-inline: 0; flex-direction: column; align-items: stretch; gap: 2px; padding: 12px 20px 20px; background: #fff; box-shadow: 0 18px 30px rgba(11, 30, 74, .12); border-top: 1px solid var(--line); display: none; }
@@ -439,16 +439,42 @@ html[dir="rtl"] .c-ltr { text-align: end; }
 
 /* ======================= SEARCH DIALOG ======================= */
 .search-modal { position: fixed; inset: 0; z-index: 90; background: rgba(11, 30, 74, .55); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: flex-start; padding: 10vh 16px 16px; }
-.search-box { width: min(620px, 100%); background: #fff; border-radius: 20px; box-shadow: var(--shadow-lg); overflow: hidden; }
-.search-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 18px; border-bottom: 1px solid var(--line); }
+.search-box { display: flex; flex-direction: column; max-height: 100%; width: min(620px, 100%); background: #fff; border-radius: 20px; box-shadow: var(--shadow-lg); overflow: hidden; }
+.search-row { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 18px; border-bottom: 1px solid var(--line); }
 html[dir="rtl"] .search-row { padding: 10px 18px 10px 12px; }
 .search-row > .ico { color: var(--muted); }
 .search-row input { flex: 1; border: 0; outline: 0; height: 48px; font: 17px var(--body); color: var(--ink); background: none; }
-.search-results { list-style: none; margin: 0; padding: 8px; max-height: 56vh; overflow-y: auto; }
+.search-results { min-height: 0; overscroll-behavior: contain; list-style: none; margin: 0; padding: 8px; max-height: 56vh; overflow-y: auto; }
 .search-results button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border: 0; border-radius: 12px; background: none; cursor: pointer; text-align: start; font: 600 15px/1.4 var(--body); color: var(--ink); }
 .search-results button:hover, .search-results button:focus-visible { background: var(--bg-alt); outline: 0; }
 .search-results small { flex: none; padding: 4px 8px; border-radius: 8px; background: #EAF0FF; color: var(--royal); font-weight: 700; font-size: 12px; }
 .search-results .none { padding: 16px; color: var(--muted); }
+
+.search-results button > span { overflow-wrap: anywhere; }
+.search-results .result-meta { display: block; color: var(--royal); font-size: 12px; margin-bottom: 3px; }
+.search-results .result-note { display: block; margin-top: 4px; color: var(--muted); font: 400 14px/1.55 var(--body); }
+.search-results button:focus-visible { box-shadow: inset 0 0 0 2px var(--royal); }
+.search-row .icon-btn { flex: none; }
+html:has(#search-modal:not([hidden])) { overflow: hidden; }
+@media (max-width: 520px) {
+  .search-modal { padding: 5vh 10px 10px; padding-top: 5dvh; }
+  .search-row > .ico { display: none; }
+  .search-results button > span { width: 100%; }
+  .search-results button { align-items: flex-start; flex-direction: column-reverse; gap: 5px; padding: 12px; }
+  .search-results li + li { border-top: 1px solid var(--line); }
+  .header-in { gap: 6px; }
+  .header-tools { flex-shrink: 0; gap: 4px; }
+  .header-in .brand { flex: 0 1 auto; gap: 6px; }
+  .header-in .brand .mono { flex: none; }
+  .header-in .brand-txt strong { font-size: 14px; }
+}
+@media (max-width: 350px) {
+  .header-in .brand-txt { display: none; }
+}
+@media (max-height: 520px) {
+  .search-modal { padding-block: 8px; }
+  .search-results { max-height: none; }
+}
 
 /* ======================= reduced motion ======================= */
 @media (prefers-reduced-motion: reduce) {
@@ -480,8 +506,54 @@ html[dir="rtl"] .search-row { padding: 10px 18px 10px 12px; }
   }
   </script>
 <style>
-@media(min-width:1101px){#nav a:not(.btn){padding-inline:5px;font-size:13px}#nav{gap:1px}}
+@media(min-width:1191px){#nav a:not(.btn){padding-inline:5px;font-size:13px}#nav{gap:1px}}
 @media(max-width:1340px){.head-cv{display:none}}
+@media(min-width:1341px){.header-in{width:min(1340px,100% - 40px)}}
+/* Joule study section */
+#joule{overflow-wrap:anywhere;background:#f4f7fd}
+#joule .kicker{color:#234da3}
+#joule .sub{max-width:770px;margin-bottom:22px}
+.j-board{display:grid;grid-template-columns:minmax(245px, .72fr) 1.75fr;border:1px solid #d5e0f4;border-radius:22px;overflow:hidden;background:white;box-shadow:var(--shadow);margin:24px 0 40px}
+.j-nav{background:linear-gradient(145deg,#0b1e4a,#163985);padding:26px;display:flex;flex-direction:column;gap:10px;color:#fff}
+.j-nav h3{font-size:22px;color:white;margin:0 0 10px}
+.j-nav button,.j-options button,.j-copy{font:inherit;font-weight:650;cursor:pointer;border-radius:12px;text-align:start;line-height:1.55}
+.j-nav button{display:flex;gap:12px;align-items:center;background:#ffffff0f;border:1px solid #ffffff45;color:white;padding:13px}
+.j-nav button[aria-pressed=true]{background:#fff;color:var(--navy);box-shadow:inset 0 -3px var(--amber)}
+.j-nav button:hover{border-color:#ffbd48}
+.j-nav b{font:bold 12px system-ui;letter-spacing:.6px;min-width:33px;text-align:center;padding:6px 3px;background:#779ff733;border-radius:7px}
+.j-nav p{font-size:14px;color:#dfebff;margin-top:auto;padding-top:18px}
+.j-case{padding:clamp(18px,3vw,36px);line-height:1.7}
+.j-case h3,#joule .j-title{line-height:1.5;font-size:clamp(21px,2vw,27px);margin:7px 0}
+.j-case .j-edition{font:700 13px/1.55 system-ui;color:var(--royal);unicode-bidi:isolate;display:inline-block}
+.j-example{background:#f0f5ff;border-radius:14px;margin:18px 0;padding:15px 18px;color:#172e5d}
+.j-example header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px;font-size:14px}
+.j-example p{font:500 16px/1.6 var(--body);text-align:left}
+.j-copy{padding:6px 12px;background:white;color:var(--royal);border:1px solid #b7c9ee}
+.j-options{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.j-options button{padding:10px 16px;border:1px solid #cbd8eb;background:white;color:var(--navy)}
+.j-options button:hover,.j-copy:hover{background:#e9f1ff}
+.j-options [aria-pressed=true][data-right="1"]{background:#e4f8ef;color:#09543b;border-color:#188564}
+.j-options [aria-pressed=true][data-right="0"]{background:#fff0eb;color:#84280c;border-color:#c95936}
+.j-feedback{border-inline-start:3px solid var(--amber);padding-inline-start:12px;margin:10px 0;color:var(--ink)}
+.j-feedback:empty{display:none}
+.j-link,.j-refs a,#joule .j-jump{font-size:15px;font-weight:700;color:var(--royal);text-underline-offset:4px;display:inline-block;padding-block:5px}
+.j-refs{border-top:1px solid var(--line);padding-top:20px;display:flex;gap:8px 24px;align-items:center;flex-wrap:wrap}
+.j-refs a{direction:ltr}
+#joule .fq{margin:12px 0 25px}
+.j-topics{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+.j-topics button{border:1px solid #c1cfeb;background:white;color:#173b88;font:650 14px/1.5 var(--body);padding:10px 14px;border-radius:22px;cursor:pointer}
+.j-topics button:hover{background:#e3ecff}
+.j-topics [aria-pressed=true],.j-topics [aria-pressed=true]:hover{background:#12347a;color:white}
+@media(max-width:600px){.j-topics button{flex:1 1 44%;border-radius:12px;padding:9px 5px;font-size:13px}}
+@media(max-width:820px){
+ .j-board{grid-template-columns:1fr}
+ .j-nav{padding:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+ .j-nav h3,.j-nav p{grid-column:1/-1;margin:0;padding:0}
+ .j-nav button{flex-direction:column;justify-content:center;gap:4px;text-align:center;padding:9px 3px;font-size:14px}
+ .j-nav p{margin-top:5px}
+}
+@media(max-width:460px){.j-options button{flex:1 1 auto;text-align:center}.j-nav{padding:15px 11px}.j-example{padding:12px}.j-case{padding:16px}.j-refs{display:grid;gap:5px}.j-refs a{text-align:start}}
+
 .fq{margin:22px 0 46px;--accent:#19469c}
 .fq .fqtools,.fq .levels,.fq .fqcount{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:14px 0}
 .fq :is(button,input,select){font:600 15px/1.6 var(--body);border:1px solid #ccd7eb;border-radius:12px;padding:10px 14px;background:white;color:var(--navy);max-width:100%;min-width:0}
@@ -522,6 +594,7 @@ html[dir="rtl"] .search-row { padding: 10px 18px 10px 12px; }
         <a href="#projects" data-i18n="nav.projects">Projects</a>
         <a href="#learn" data-i18n="nav.learn">Learn FICO</a>
         <a href="#interviews" data-i18n="nav.interviews">Interviews</a>
+        <a href="#joule" data-i18n="nav.joule">Joule &amp; AI</a>
         <a href="#practice" data-i18n="nav.practice">Practice</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
         <a class="btn btn-amber nav-cv" href="Saleh_Salama_CV.pdf?v=20261223fi100" target="_blank" rel="noopener" data-cv>
@@ -705,7 +778,69 @@ html[dir="rtl"] .search-row { padding: 10px 18px 10px 12px; }
 
     <!-- ======================= 9. PRACTICE (quiz) ======================= -->
     <section class="section" id="interviews"><div class="wrap"><p class="kicker">SAP FICO · 64 Q&amp;A</p><h2 data-i18n="learn.prep">Interview preparation</h2><p class="sub" data-i18n="learn.hint"></p><div class="fq" id="fqinterview"></div></div></section>
-<section class="section" id="practice">
+    <section class="section" id="joule" aria-labelledby="joule-title">
+      <div class="wrap">
+        <p class="kicker">SAP Business AI · FI / CO</p>
+        <h2 id="joule-title" data-i18n="joule.title"></h2>
+        <p class="sub" data-i18n="joule.intro"></p>
+        <a class="j-jump" href="#joule-questions" data-i18n="joule.jump"></a>
+        <div class="j-board">
+          <div class="j-nav" role="group" aria-labelledby="jc-title">
+            <h3 id="jc-title" data-i18n="joule.try"></h3>
+            <button type="button" id="jc-b0" aria-controls="jc-0" aria-pressed="true"><b dir="ltr">FI</b><span data-i18n="joule.c0name"></span></button>
+<button type="button" id="jc-b1" aria-controls="jc-1" aria-pressed="false"><b dir="ltr">CO</b><span data-i18n="joule.c1name"></span></button>
+<button type="button" id="jc-b2" aria-controls="jc-2" aria-pressed="false"><b dir="ltr">AA</b><span data-i18n="joule.c2name"></span></button>
+
+            <p data-i18n="joule.note"></p>
+          </div>
+          <article class="j-case" id="jc-0" aria-labelledby="jc-0-title" >
+<span class="j-edition" dir="ltr">SAP S/4HANA Cloud · Private Edition</span>
+<h3 id="jc-0-title" data-i18n="joule.c0title"></h3>
+<p data-i18n="joule.c0desc"></p>
+<div class="j-example"><header><strong data-i18n="joule.prompt"></strong><button class="j-copy" id="jc-0-copy" type="button" data-i18n="joule.copy" aria-live="polite"></button></header>
+<p lang="en" dir="ltr" id="jc-0-prompt">Show journal entry 1900000142 for company code 1010 and fiscal year 2026 in the general ledger view.</p></div>
+<strong id="jc-0-q" data-i18n="joule.c0q"></strong>
+<div class="j-options" role="group" aria-labelledby="jc-0-q"><button type="button" id="jc-0-a0" data-right="0" aria-pressed="false" data-i18n="joule.c0a0"></button><button type="button" id="jc-0-a1" data-right="1" aria-pressed="false" data-i18n="joule.c0a1"></button></div>
+<p class="j-feedback" id="jc-0-why" role="status"></p>
+<a class="j-link" href="https://help.sap.com/docs/joule/capabilities-guide/manage-journal-entries" target="_blank" rel="noopener" data-i18n="joule.guide"></a>
+</article>
+<article class="j-case" id="jc-1" aria-labelledby="jc-1-title" hidden>
+<span class="j-edition" dir="ltr">SAP S/4HANA Cloud · Private Edition</span>
+<h3 id="jc-1-title" data-i18n="joule.c1title"></h3>
+<p data-i18n="joule.c1desc"></p>
+<div class="j-example"><header><strong data-i18n="joule.prompt"></strong><button class="j-copy" id="jc-1-copy" type="button" data-i18n="joule.copy" aria-live="polite"></button></header>
+<p lang="en" dir="ltr" id="jc-1-prompt">Show the CO line items posted to cost center 4100 in period 3 of fiscal year 2026 for ledger 0L.</p></div>
+<strong id="jc-1-q" data-i18n="joule.c1q"></strong>
+<div class="j-options" role="group" aria-labelledby="jc-1-q"><button type="button" id="jc-1-a0" data-right="0" aria-pressed="false" data-i18n="joule.c1a0"></button><button type="button" id="jc-1-a1" data-right="0" aria-pressed="false" data-i18n="joule.c1a1"></button><button type="button" id="jc-1-a2" data-right="1" aria-pressed="false" data-i18n="joule.c1a2"></button></div>
+<p class="j-feedback" id="jc-1-why" role="status"></p>
+<a class="j-link" href="https://help.sap.com/docs/joule/capabilities-guide/display-controlling-line-items-cost-center" target="_blank" rel="noopener" data-i18n="joule.guide"></a>
+</article>
+<article class="j-case" id="jc-2" aria-labelledby="jc-2-title" hidden>
+<span class="j-edition" dir="ltr">SAP S/4HANA Cloud · Public Edition</span>
+<h3 id="jc-2-title" data-i18n="joule.c2title"></h3>
+<p data-i18n="joule.c2desc"></p>
+<div class="j-example"><header><strong data-i18n="joule.prompt"></strong><button class="j-copy" id="jc-2-copy" type="button" data-i18n="joule.copy" aria-live="polite"></button></header>
+<p lang="en" dir="ltr" id="jc-2-prompt">Which details do I need to prepare a new fixed asset master record in SAP S/4HANA Cloud Public Edition? Explain the requirements without creating a record.</p></div>
+<strong id="jc-2-q" data-i18n="joule.c2q"></strong>
+<div class="j-options" role="group" aria-labelledby="jc-2-q"><button type="button" id="jc-2-a0" data-right="1" aria-pressed="false" data-i18n="joule.c2a0"></button><button type="button" id="jc-2-a1" data-right="0" aria-pressed="false" data-i18n="joule.c2a1"></button></div>
+<p class="j-feedback" id="jc-2-why" role="status"></p>
+<a class="j-link" href="https://help.sap.com/docs/joule/capabilities-guide/creating-fixed-asset-master-data" target="_blank" rel="noopener" data-i18n="joule.guide"></a>
+</article>
+
+        </div>
+        <h3 class="j-title" id="joule-questions" data-i18n="joule.bank"></h3>
+        <p data-i18n="joule.hint"></p>
+        <div class="j-topics" role="group" aria-labelledby="joule-questions"><button type="button" id="j-topic-Joule" aria-pressed="false" data-i18n="joule.topicJoule"></button><button type="button" id="j-topic-AI" aria-pressed="false" data-i18n="joule.topicAI"></button><button type="button" id="j-topic-Studio" aria-pressed="false" data-i18n="joule.topicStudio"></button><button type="button" id="j-topic-FICO" aria-pressed="false" data-i18n="joule.topicFICO"></button><button type="button" id="j-topic-Trust" aria-pressed="false" data-i18n="joule.topicTrust"></button><button type="button" id="j-topic-Interview" aria-pressed="false" data-i18n="joule.topicInterview"></button></div>
+        <div class="fq" id="fqjoule"></div>
+        <div class="j-refs">
+          <strong data-i18n="joule.sources"></strong>
+          <a href="https://help.sap.com/docs/joule/capabilities-guide/about-this-document" target="_blank" rel="noopener">Joule capabilities ↗</a>
+          <a href="https://learning.sap.com/courses/building-finance-ai-agents-with-joule-studio/what-is-joule-studio_b855c225-9853-4738-a809-810686fc218c" target="_blank" rel="noopener">Joule Studio ↗</a>
+          <a href="https://learning.sap.com/courses/navigating-large-language-models-fundamentals-and-techniques-for-your-use-case/identifying-rag-use-cases_ac476071-97ec-464e-aecb-b5bc5bf5a840" target="_blank" rel="noopener">RAG &amp; grounding ↗</a>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="practice">
       <div class="wrap narrow">
         <p class="kicker reveal" data-i18n="practice.kicker">Practice</p>
         <h2 class="reveal" data-i18n="practice.title">Test yourself: 10 SAP FI/CO questions</h2>
@@ -759,7 +894,8 @@ html[dir="rtl"] .search-row { padding: 10px 18px 10px 12px; }
           <a href="#projects" data-i18n="nav.projects">Projects</a>
           <a href="#learn" data-i18n="nav.learn">Learn FICO</a>
         <a href="#interviews" data-i18n="nav.interviews">Interviews</a>
-          <a href="#practice" data-i18n="nav.practice">Practice</a>
+          <a href="#joule" data-i18n="nav.joule">Joule &amp; AI</a>
+        <a href="#practice" data-i18n="nav.practice">Practice</a>
           <a href="#contact" data-i18n="nav.contact">Contact</a>
         </div>
       </nav>
@@ -777,7 +913,7 @@ html[dir="rtl"] .search-row { padding: 10px 18px 10px 12px; }
     <div class="search-box">
       <div class="search-row">
         <span class="ico" data-icon="search"></span>
-        <input id="search-q" type="search" autocomplete="off" data-i18n-ph="search.placeholder" placeholder="Search">
+        <input id="search-q" type="search" dir="auto" data-i18n-aria="search.label" aria-controls="search-results" autocomplete="off" data-i18n-ph="search.placeholder" placeholder="Search">
         <button class="icon-btn" id="search-close" type="button" data-i18n-aria="search.close" aria-label="Close search"><span class="ico" data-icon="x"></span></button>
       </div>
       <ul class="search-results" id="search-results"></ul>
@@ -846,7 +982,7 @@ const I18N = {
     brand: { name: 'Saleh Salama', sub: 'FINANCE × SAP' },
     nav: {
       home: 'Home', about: 'About', experience: 'Experience', skills: 'Skills', projects: 'Projects',
-      interviews:'Interviews', learn: 'Learn FICO', practice: 'Practice', contact: 'Contact',
+      joule:'Joule & AI', interviews:'Interviews', learn: 'Learn FICO', practice: 'Practice', contact: 'Contact',
       cv: 'Download CV', search: 'Search the site', menu: 'Open menu', lang: 'العربية', langLabel: 'Switch to Arabic'
     },
     hero: {
@@ -1078,8 +1214,53 @@ const I18N = {
       links: 'Quick links',
       top: 'Back to top'
     },
+    joule: {
+      "title": "SAP Joule and artificial intelligence",
+      "topicJoule": "Using Joule",
+      "topicAI": "AI fundamentals",
+      "topicStudio": "Skills and agents",
+      "topicFICO": "Finance scenarios",
+      "topicTrust": "Controls and verification",
+      "topicInterview": "Interview practice",
+      "intro": "Joule lets you ask questions, find apps and work with SAP data in natural language. Try a finance scenario, check the result, then explore AI concepts, Joule Studio and interview questions.",
+      "jump": "Browse 36 questions and answers ↓",
+      "try": "Choose a finance case",
+      "note": "Training examples with fictional data. This page does not connect to SAP. Capabilities depend on release, language, configuration and permissions.",
+      "prompt": "Sample prompt",
+      "copy": "Copy prompt",
+      "copied": "Copied",
+      "manual": "Select the text to copy",
+      "right": "Correct. ",
+      "wrong": "Try again. ",
+      "guide": "Open the SAP capability guide ↗",
+      "bank": "Joule and AI questions",
+      "hint": "Search in English or Arabic, or choose a topic. For mock interviews, choose Interview practice.",
+      "sources": "Continue with SAP",
+      "c0name": "Journal entry",
+      "c0a0": "Accept it as correct",
+      "c0a1": "Verify the cost assignment",
+      "c0why": "Equal debits and credits prove arithmetic balance. Compare the expense line with the lease, the intended cost center and the posting period. The missing note alone does not prove a posting error.",
+      "c0title": "Review both sides of a posting",
+      "c0desc": "A rent entry shows a debit of 12,000 EGP to rent expense and a credit of 12,000 EGP to the bank. The cost center is missing from your review notes.",
+      "c0q": "The entry balances. What should you check next?",
+      "c1name": "Cost center",
+      "c1a0": "11.1%",
+      "c1a1": "6%",
+      "c1a2": "12.5%",
+      "c1why": "Divide the 6,000 EGP variance by the planned 48,000 EGP. The result is 12.5%. Check major postings and allocations before attributing the increase to higher prices.",
+      "c1title": "Explain an expense variance",
+      "c1desc": "Cost center 4100 has 54,000 EGP in actual expenses against a plan of 48,000 EGP. Compare the same period, ledger and currency.",
+      "c1q": "By what percentage did actual expenses exceed the plan?",
+      "c2name": "Fixed asset",
+      "c2a0": "No, the acquisition requires a posting",
+      "c2a1": "Yes, automatically",
+      "c2why": "The master record identifies the asset. The value comes from a separate acquisition posting through the applicable purchasing or finance process. Verify that posting in the asset values.",
+      "c2title": "Prepare a fixed asset record",
+      "c2desc": "You need a master record for a new laptop. Verify the asset class, company code and cost center. Check for duplicates first. This practice request only asks for guidance.",
+      "c2q": "Does creating the master record post the acquisition cost?"
+},
     search: {
-      placeholder: 'Search sections, skills or a T-code…',
+      placeholder: 'Search questions, answers, T-codes…',
       label: 'Search the site',
       close: 'Close search',
       empty: 'Nothing found. Try a T-code like FB60.',
@@ -1096,7 +1277,7 @@ const I18N = {
     brand: { name: 'صالح سلامة', sub: 'FINANCE × SAP' },
     nav: {
       home: 'الرئيسية', about: 'نبذة عني', experience: 'الخبرات', skills: 'المهارات', projects: 'المشروعات',
-      interviews:'المقابلات', learn: 'تعلّم FICO', practice: 'تدريب عملي', contact: 'تواصل',
+      joule:'جول وAI', interviews:'المقابلات', learn: 'تعلّم FICO', practice: 'تدريب عملي', contact: 'تواصل',
       cv: 'تحميل السيرة الذاتية', search: 'ابحث في الموقع', menu: 'فتح القائمة', lang: 'English', langLabel: 'Switch to English'
     },
     hero: {
@@ -1328,8 +1509,53 @@ const I18N = {
       links: 'روابط سريعة',
       top: 'العودة للأعلى'
     },
+    joule: {
+      "title": "SAP Joule والذكاء الاصطناعي",
+      "topicJoule": "استخدام جول",
+      "topicAI": "أساسيات الذكاء الاصطناعي",
+      "topicStudio": "المهارات والوكلاء",
+      "topicFICO": "حالات مالية",
+      "topicTrust": "الضوابط والتحقق",
+      "topicInterview": "تدريب المقابلات",
+      "intro": "مع Joule تقدر تسأل بلغتك الطبيعية، وتوصل لتطبيقات SAP وتستعلم عن بيانات العمل. جرّب حالة مالية وراجع النتيجة، وبعدها استكشف أساسيات الذكاء الاصطناعي وJoule Studio وأسئلة المقابلات.",
+      "jump": "تصفّح ٣٦ سؤال وإجابة ↓",
+      "try": "اختار حالة مالية",
+      "note": "أمثلة تدريبية ببيانات افتراضية من غير اتصال بنظام SAP. الإمكانات بتختلف حسب الإصدار واللغة والإعدادات والصلاحيات.",
+      "prompt": "طلب للتجربة",
+      "copy": "نسخ الطلب",
+      "copied": "تم النسخ",
+      "manual": "حدّد النص للنسخ",
+      "right": "إجابة صحيحة. ",
+      "wrong": "راجع اختيارك. ",
+      "guide": "افتح توثيق الإمكانية في SAP ↗",
+      "bank": "أسئلة جول والذكاء الاصطناعي",
+      "hint": "ابحث بالعربي أو الإنجليزي، أو اختار موضوع. للتدرّب على الإنترفيو اختار «تدريب المقابلات».",
+      "sources": "مصادر SAP",
+      "c0name": "قيد يومية",
+      "c0a0": "أعتبره صحيح",
+      "c0a1": "أراجع توجيه التكلفة",
+      "c0why": "تساوي المدين والدائن يثبت التوازن الحسابي. طابق بند المصروف مع العقد ومركز التكلفة المعني وفترة الترحيل. غياب المعلومة من ملاحظاتك وحده مايثبتش وجود خطأ في القيد.",
+      "c0title": "راجع طرفَي القيد",
+      "c0desc": "قيد إيجار فيه ١٢ ألف جنيه مدين على مصروف الإيجار و١٢ ألف دائن على البنك. مركز التكلفة مش موجود في ملاحظاتك.",
+      "c0q": "القيد متوازن. تراجع إيه بعد كده؟",
+      "c1name": "مركز تكلفة",
+      "c1a0": "١١٫١٪",
+      "c1a1": "٦٪",
+      "c1a2": "١٢٫٥٪",
+      "c1why": "اقسم فرق الـ٦ آلاف على المخطط ٤٨ ألف، تلاقي الزيادة ١٢٫٥٪. راجع أكبر القيود والتوزيعات قبل ما تنسب الزيادة لارتفاع الأسعار.",
+      "c1title": "فسّر فرق المصروفات",
+      "c1desc": "مصروفات مركز التكلفة 4100 الفعلية ٥٤ ألف جنيه، والمخطط ٤٨ ألف. وحّد الفترة والدفتر والعملة قبل المقارنة.",
+      "c1q": "المصروفات الفعلية زادت كام في المية عن الخطة؟",
+      "c2name": "أصل ثابت",
+      "c2a0": "لأ، الاقتناء محتاج ترحيل",
+      "c2a1": "أيوه، تلقائيًا",
+      "c2why": "السجل بيحدد هوية الأصل. القيمة بتيجي من ترحيل اقتناء منفصل حسب دورة المشتريات أو المالية. اتأكد من ظهور الترحيل في قيم الأصل.",
+      "c2title": "جهّز سجل أصل ثابت",
+      "c2desc": "محتاج سجل لجهاز لابتوب جديد. تأكد من فئة الأصل وكود الشركة ومركز التكلفة، وابحث عن أي سجل مكرّر. طلب التدريب هنا للاستفسار فقط.",
+      "c2q": "هل إنشاء سجل الأصل بيرحّل تكلفة الاقتناء؟"
+},
     search: {
-      placeholder: 'ابحث عن قسم أو مهارة أو T-code…',
+      placeholder: 'ابحث في الأسئلة والإجابات والأكواد…',
       label: 'ابحث في الموقع',
       close: 'إغلاق البحث',
       empty: 'لا توجد نتائج. جرّب T-code مثل FB60.',
@@ -1408,6 +1634,11 @@ const I18N = {
   };
 
   function applyLanguage(next) {
+    // Identify the answer being read before translated content changes the layout.
+    const visibleAnswer = $$('.fq details[open]').find(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.bottom > header.offsetHeight && rect.top < window.innerHeight;
+    });
     lang = next;
     root.lang = lang;
     root.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -1432,7 +1663,10 @@ const I18N = {
     renderTable();
     renderQuiz();
     renderContact();
+    renderCaseFeedback();
+    mountQuestions(visibleAnswer);
     buildSearchIndex();
+    updateActiveLink();
     observeReveals();
   }
 
@@ -1712,19 +1946,31 @@ const I18N = {
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
 
   const navLinks = $$('#nav a[href^="#"]');
-  const sectionIds = ['home', 'about', 'experience', 'skills', 'projects', 'learn', 'practice', 'contact'];
-  // map sections without their own nav link to the nearest one
-  const navFor = { courses: 'skills' };
-  if ('IntersectionObserver' in window) {
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        const id = navFor[en.target.id] || en.target.id;
-        navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    [...sectionIds, 'courses'].forEach((id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+  const sectionIds = ['home', 'about', 'experience', 'skills', 'projects', 'courses', 'learn', 'interviews', 'joule', 'practice', 'contact'];
+  const sections = sectionIds.map(id => document.getElementById(id));
+  let activeId;
+  function updateActiveLink() {
+    // Follow the section just below the sticky header, even after filters change its height.
+    const marker = header.getBoundingClientRect().bottom + 32;
+    let id = 'home';
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top > marker) break;
+      id = section.id;
+    }
+    if (window.scrollY + window.innerHeight >= root.scrollHeight - 2) id = 'contact';
+    if (id === 'courses') id = 'skills';
+    if (id === activeId) return;
+    activeId = id;
+    navLinks.forEach(a => {
+      const current = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', current);
+      if (current) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
   }
+  window.addEventListener('scroll', updateActiveLink, { passive: true });
+  window.addEventListener('resize', updateActiveLink);
+  if ('ResizeObserver' in window) new ResizeObserver(updateActiveLink).observe($('main'));
 
   /* ---------- fade-in on scroll + count-up trigger ---------- */
   const revealer = 'IntersectionObserver' in window && !reduceMotion
@@ -1751,30 +1997,71 @@ const I18N = {
   let index = [];
   let lastFocus = null;
 
+  function norm(text) {
+    return text.toLowerCase().normalize('NFKD').replace(/[\u064b-\u065fـ]/g, '')
+      .replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[٠-٩]/g, n => n.charCodeAt(0) - 1632)
+      .replace(/\s+/g, ' ').trim();
+  }
+
   function buildSearchIndex() {
-    const sec = (key, id) => ({ label: t(key), kind: t('search.section'), id });
+    const ar = Number(lang === 'ar');
+    const sec = (key, id, alias) => ({
+      label: t(key), kind: t('search.section'), id,
+      extra: [key, alias].filter(Boolean).flatMap(k => [pick(I18N.en, k), pick(I18N.ar, k)]).join(' ')
+    });
     index = [
       sec('nav.home', 'home'), sec('nav.about', 'about'), sec('nav.experience', 'experience'),
       { label: t('education.kicker') + ': ' + t('education.degree'), kind: t('search.section'), id: 'education' },
       sec('nav.skills', 'skills'),
       { ...sec('projects.title', 'projects'), extra: $('#projects').textContent + ' ' + I18N.en.projects.title + ' ' + I18N.ar.projects.title },
       sec('courses.kicker', 'courses'), sec('nav.learn', 'learn'),
+      sec('nav.interviews', 'interviews', 'learn.prep'),
+      sec('nav.joule', 'joule', 'joule.title'),
       sec('nav.practice', 'practice'), sec('nav.contact', 'contact'),
-      ...TCODES.map((r) => ({ label: r.code + ' — ' + t('tcodes')[r.code], extra: I18N.en.tcodes[r.code], kind: t('search.tcode'), id: 'learn', code: r.code })),
+      ...TCODES.map((r) => ({ label: r.code + ' — ' + t('tcodes')[r.code], extra: [I18N.en.tcodes[r.code], I18N.ar.tcodes[r.code]].join(' '), kind: t('search.tcode'), id: 'learn', code: r.code })),
       ...t('skills.groups').map((g) => ({ label: g.title, extra: g.items.join(' '), kind: t('search.skill'), id: 'skills' })),
       ...t('courses.items').map((c) => ({ label: c.title, extra: c.issuer, kind: t('search.course'), id: 'courses' })),
-      ...t('experience.items').map((j) => ({ label: j.role + ' — ' + j.org, extra: j.points.join(' '), kind: t('search.job'), id: 'experience' }))
+      ...t('experience.items').map((j) => ({ label: j.role + ' — ' + j.org, extra: j.points.join(' '), kind: t('search.job'), id: 'experience' })),
+      // Index the complete bilingual bank, independent of filters and pagination.
+      ...items.map(item => {
+        const id = item.section;
+        const meta = [labels[item.level], item.topic, topics[item.topic][ar]].filter(Boolean);
+        return {
+          item, id, label: item.v[ar], kind: t('nav.' + id), meta: meta.join(' · '),
+          extra: [labels[item.level], item.topic, ...topics[item.topic], ...item.v].join(' ')
+        };
+      })
     ];
+    index.forEach((r, i) => {
+      r.position = i;
+      r.titles = (r.item ? r.item.v.slice(0, 2) : [r.label]).map(norm);
+      r.text = norm([r.label, r.extra, r.code?.replace(/-/g, '')].join(' '));
+    });
   }
 
   function renderResults() {
-    const q = sq.value.trim().toLowerCase();
+    const q = norm(sq.value);
+    const terms = q.split(' ');
+    const rank = r => {
+      if (r.id === 'joule' && !r.item && ['joule','جول','ai','الذكاء الاصطناعي','artificial intelligence'].map(norm).includes(q)) return -1;
+      if (r.titles.includes(q) || (r.code && norm(r.code.replace(/-/g, '')) === q)) return 0;
+      if (r.titles.some(title => title.includes(q))) return 1;
+      return r.text.includes(q) ? 2 : 3;
+    };
     const list = q
-      ? index.filter((r) => (r.label + ' ' + (r.extra || '')).toLowerCase().includes(q) || (r.code && r.code.replace('-', '').toLowerCase().includes(q.replace('-', '')))).slice(0, 12)
-      : index.slice(0, 10);
+      ? index.filter(r => terms.every(word => r.text.includes(word)))
+          .sort((a, b) => rank(a) - rank(b))
+      : index.filter(r => r.kind === t('search.section'));
     results.innerHTML = list.length
-      ? list.map((r, i) => `<li><button type="button" data-i="${index.indexOf(r)}"><span>${esc(r.label)}</span><small>${esc(r.kind)}</small></button></li>`).join('')
+      ? list.map(r => {
+          const meta = r.meta ? '<span class="result-meta" dir="auto">' + esc(r.meta) + '</span>' : '';
+          const note = r.item && r.item.v[lang === 'ar' ? 3 : 2];
+          return `<li><button type="button" data-i="${r.position}">
+            <span>${meta}${esc(r.label)}${note ? '<span class="result-note">' + esc(note) + '</span>' : ''}</span>
+            <small>${esc(r.kind)}</small></button></li>`;
+        }).join('')
       : `<li class="none">${esc(t('search.empty'))}</li>`;
+    results.scrollTop = 0;
   }
 
   function openSearch() {
@@ -1787,25 +2074,29 @@ const I18N = {
   }
   function closeSearch() {
     modal.hidden = true;
-    if (lastFocus) lastFocus.focus();
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
   function go(r) {
     closeSearch();
-    if (r.code) {
+    let target = document.getElementById(r.id);
+    if (r.item) {
+      target = openQuestion[r.id](r.item);
+      target.focus({ preventScroll: true });
+    } else if (r.code) {
       tcInput.value = r.code;
       tcArea = 'ALL';
       renderFilters();
       renderTable();
+      target = $('.tc-tools');
     }
-    const target = document.getElementById(r.id);
-    if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   }
 
   $('#search-open').addEventListener('click', openSearch);
   $('#search-close').addEventListener('click', closeSearch);
   sq.addEventListener('input', renderResults);
   sq.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { const first = $('button', results); if (first) first.click(); }
+    if (e.key === 'Enter' && !e.isComposing) { const first = $('button', results); if (first) first.click(); }
     if (e.key === 'ArrowDown') { const first = $('button', results); if (first) { e.preventDefault(); first.focus(); } }
   });
   results.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) go(index[Number(b.dataset.i)]); });
@@ -1817,31 +2108,292 @@ const I18N = {
   });
   modal.addEventListener('click', (e) => { if (e.target === modal) closeSearch(); });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { if (!modal.hidden) closeSearch(); closeMenu(); }
+    if (!modal.hidden && e.key === 'Tab') {
+      const buttons = $$('button', results);
+      const end = buttons[buttons.length - 1] || $('#search-close');
+      if (e.shiftKey && document.activeElement === sq) { e.preventDefault(); end.focus(); }
+      else if (!e.shiftKey && document.activeElement === end) { e.preventDefault(); sq.focus(); }
+    }
+    if (e.key === 'Escape') {
+      if (!modal.hidden) { e.preventDefault(); closeSearch(); }
+      closeMenu();
+    }
     if (e.key === '/' && modal.hidden && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); }
   });
 
   /* ---------- language toggle ---------- */
   $('#lang-toggle').addEventListener('click', () => applyLanguage(lang === 'en' ? 'ar' : 'en'));
 
-  /* ---------- start ---------- */
-  paintIcons();
-  applyLanguage(lang);
-}
-
-</script>
-<script>
-(()=>{
+  /* ---------- Shared Learn FICO and interview data ---------- */
 const raw="0 GL\nHow do FI and CO work together?|إزاي FI وCO بيشتغلوا مع بعض؟|FI records the expense for external reporting. CO shows who used the resource. One rent posting can also charge the admin cost center.|FI بيسجل مصروف الإيجار في القوائم، وCO بيوضح مين اتحمل التكلفة. نفس القيد ممكن يحمّل مركز تكلفة الإدارة.\nWhat is a company code?|يعني إيه Company Code؟|An accounting unit that can produce complete financial statements. Two branches can share one if separate statutory books are unnecessary.|وحدة محاسبية تقدر تطلع لها قوائم مالية كاملة. فرعين ممكن يشتركوا فيها لو مش محتاجين دفاتر قانونية مستقلة.\nWhat does the chart of accounts define?|دليل الحسابات بيحدد إيه؟|The shared list of G/L numbers, names and account types. Company code data adds local controls such as account currency.|بيحدد أرقام حسابات الأستاذ وأسماءها وأنواعها. بيانات الشركة بتضيف ضوابط زي عملة الحساب.\nWhat does FS00 maintain?|بنعمل إيه في FS00؟|Maintain G/L master data. Check the chart segment and the company code segment before using an account.|بندير بيانات حساب الأستاذ. راجع جزء دليل الحسابات وجزء الشركة قبل استخدام الحساب.\nWhat makes an entry balance?|إمتى يكون القيد متوازن؟|Total debits equal total credits. Buying equipment for 8,000 cash debits equipment and credits cash by 8,000.|إجمالي المدين يساوي الدائن. شراء معدات نقدًا بـ٨٬٠٠٠ يعني المعدات مدينة والنقدية دائنة بنفس المبلغ.\nWhat is accrual accounting?|إيه أساس الاستحقاق؟|Recognize costs when incurred. For unpaid December electricity, debit expense and credit accrued liabilities in December.|بتثبت التكلفة وقت حدوثها. كهرباء ديسمبر غير المفوترة تسجلها في ديسمبر من مصروف الكهرباء إلى المصروفات المستحقة.\nHow do prepayments work?|إزاي تسجل إيجار مدفوع مقدمًا؟|For 12,000 covering 12 equal months, debit prepaid rent initially, then debit rent expense and credit prepaid rent by 1,000 monthly.|لو دفعت ١٢ ألف عن سنة، سجّلها أصل مدفوع مقدمًا. كل شهر حمّل ١٠٠٠ على المصروف وخفّض الأصل بنفس القيمة.\nDocument date vs posting date?|إيه الفرق بين تاريخ المستند وتاريخ الترحيل؟|Document date reflects the source invoice. Posting date determines the accounting period under the fiscal calendar.|الأول تاريخ الفاتورة الأصلية، والتاني بيحدد الفترة المحاسبية حسب تقويم السنة المالية.\nWhat does a document type control?|نوع المستند بيتحكم في إيه؟|It controls permitted account types and the number range. Review document types in OBA7 and FI intervals in FBN1.|بيحدد أنواع الحسابات المسموحة ونطاق الترقيم. راجع النوع في OBA7 وفترات الأرقام في FBN1.\nWhat is a posting key?|يعني إيه Posting Key؟|A line-level control for account type, debit or credit and field entry. Standard 40 debits a G/L and 50 credits it.|بيحدد نوع الحساب واتجاه البند وحالة الحقول. في القياسي 40 مدين أستاذ عام و50 دائن.\nWhat is open item management?|إيه إدارة البنود المفتوحة؟|It tracks items until matching entries clear them. A bank clearing account can expose payments awaiting the bank statement.|بتتابع البند لحد ما يتسوّى مع بند مقابل. حساب البنك الوسيط يوضح المدفوعات اللي لسه مستنية كشف البنك.\nWhat is a ledger?|يعني إيه Ledger؟|A set of accounting records. Parallel ledgers can represent different accounting principles for the same company.|مجموعة سجلات محاسبية. الدفاتر المتوازية تسمح بعرض نفس الشركة وفق معايير محاسبية مختلفة.\nWhat does ACDOCA contain?|إيه اللي بيتخزن في ACDOCA؟|Universal Journal line items with financial and management dimensions such as G/L, cost center and profit center. BKPF still holds document headers.|بنود اليومية الموحدة بأبعاد مالية وإدارية زي الحساب ومركز التكلفة ومركز الربح. رأس المستند لسه في BKPF.\n0 AP\nWhat is a Business Partner in S/4HANA?|إيه وظيفة BP في S/4HANA؟|A common master record with roles. FLVN00 holds supplier accounting data and FLVN01 covers purchasing.|سجل موحّد ليه أدوار. FLVN00 لبيانات المورد المحاسبية وFLVN01 للمشتريات.\nHow does a reconciliation account work?|إزاي بيشتغل حساب التسوية المرتبط بالمورد؟|A supplier posting updates the corresponding G/L automatically. Review individual invoices in the supplier subledger.|الترحيل على المورد بيحدّث حساب الأستاذ المرتبط تلقائيًا. تفاصيل الفواتير بتظهر في دفتر الموردين.\nWhen would you use FB60 or MIRO?|أستخدم FB60 ولا MIRO؟|Use FB60 for a direct FI supplier invoice. Use MIRO for logistics invoice verification, typically against a purchase order.|FB60 لفاتورة مورد مباشرة في المالية. MIRO لمراجعة فاتورة المشتريات وربطها غالبًا بأمر الشراء.\nHow do payment terms determine due dates?|شروط الدفع بتحدد الاستحقاق إزاي؟|The baseline date and payment rules determine due dates and discounts. Net 30 from 1 April gives 1 May without adjustments.|تاريخ الأساس وقواعد الدفع بيحددوا الاستحقاق والخصم. صافي ٣٠ يوم من ١ أبريل يستحق ١ مايو بدون تعديلات.\nWhat does F110 do?|برنامج F110 بيعمل إيه؟|Enter payment parameters, review the proposal and exceptions, then run approved payments and check the payment medium.|حدّد معايير الدفع، راجع المقترح والاستثناءات، نفّذ المدفوعات المعتمدة وراجع ملف البنك.\nWhat is Special G/L?|إيه استخدام Special G/L؟|A special indicator can route a supplier advance to an alternative reconciliation account so advances appear separately.|مؤشر خاص ممكن يوجّه دفعة المورد المقدمة لحساب تسوية بديل فتظهر بشكل مستقل عن الدائنين.\n0 AR\nHow do you post a direct customer invoice?|إزاي تسجل فاتورة عميل مباشرة؟|In FB70, enter the customer, dates, amount and revenue line. Without tax, debit customer and credit revenue. Simulate before posting.|في FB70 أدخل العميل والتواريخ والمبلغ وبند الإيراد. بدون ضريبة العميل مدين والإيراد دائن. راجع المحاكاة قبل الترحيل.\nWhat does F-28 do?|بستخدم F-28 في إيه؟|Post an incoming payment and select customer open items. Confirm the unassigned difference before clearing.|لتسجيل تحصيل واختيار فواتير العميل المفتوحة. راجع الفرق غير الموزع قبل التسوية.\nWhat is dunning?|يعني إيه Dunning؟|A reminder process for overdue items. In F150 review proposed customers, levels and blocks before issuing notices.|متابعة المتأخرات. في F150 راجع العملاء المقترحين ومستويات المطالبة وموانعها قبل إصدار الإشعارات.\nWhat does aging show?|تقرير أعمار الديون بيوضح إيه؟|It groups outstanding balances by time overdue at a key date. Separate items not yet due from overdue buckets.|بيجمع المديونيات حسب أيام التأخير في تاريخ محدد. افصل اللي لسه مستحقش عن المتأخر.\n0 AA\nWhat does an asset class determine?|فئة الأصل بتحدد إيه؟|It groups similar assets and influences number assignment, screen layout and account determination. Vehicles may use a different class from buildings.|بتجمع الأصول المتشابهة وبتأثر على الترقيم وتخطيط الشاشة وتحديد الحسابات. السيارات ممكن تختلف عن المباني.\nWhy use depreciation areas?|ليه بنستخدم Depreciation Areas؟|They represent different asset valuations, for example book and tax values. Check which areas post to the G/L.|بتعكس تقييمات مختلفة للأصل زي الدفتري والضريبي. راجع أي مناطق بترحّل للأستاذ.\nHow is straight-line depreciation calculated?|إزاي تحسب الإهلاك الثابت؟|Cost 60,000 less residual value 6,000 over 3 years gives 18,000 per full year or 1,500 per full month.|تكلفة ٦٠ ألف ناقص قيمة متبقية ٦ آلاف على ٣ سنين تساوي ١٨ ألف سنويًا أو ١٥٠٠ للشهر الكامل.\nWhat is an AuC?|يعني إيه أصل تحت الإنشاء؟|An asset under construction collects capitalizable costs until ready for use. Settle them to the completed asset according to the settlement rule.|بيجمع التكاليف القابلة للرسملة لحد ما الأصل يجهز للاستخدام. بعدها سوّي التكلفة على الأصل النهائي حسب قاعدة التسوية.\n0 MM\nDoes a purchase order create an FI entry?|هل أمر الشراء بيعمل قيد مالي؟|A normal PO creates no FI journal entry. It can create a commitment in CO before the actual cost arrives.|أمر الشراء العادي مبيعملش قيد FI، وممكن ينشئ ارتباط مالي في CO قبل تسجيل التكلفة الفعلية.\nWhat happens at goods receipt?|إيه قيد استلام المخزون؟|For a valuated receipt at the PO price, 100 units at 50 debit inventory 5,000 and credit GR/IR 5,000.|عند استلام مقيّم بنفس سعر الأمر، ١٠٠ وحدة × ٥٠ تعني المخزون مدين ٥٠٠٠ وحساب GR/IR دائن ٥٠٠٠.\nWhat clears GR/IR economically?|إيه القيد المقابل عند استلام الفاتورة؟|For the same quantity and price without tax, debit GR/IR 5,000 and credit supplier 5,000. Check the PO item balance.|لنفس الكمية والسعر بدون ضريبة، GR/IR مدين ٥٠٠٠ والمورد دائن ٥٠٠٠. راجع رصيد بند أمر الشراء.\nWhat is a three-way match?|إيه المطابقة الثلاثية؟|Compare purchase order, receipt and invoice by item. Check quantities, prices and allowed variances before payment.|طابق أمر الشراء والاستلام والفاتورة على مستوى البند. راجع الكميات والأسعار وحدود الفروق قبل الدفع.\n0 SD\nWhen is cost of sales recognized in a standard stock sale?|إمتى تظهر تكلفة المبيعات في بيع مخزني عادي؟|At post goods issue, debit cost of goods sold and credit inventory. Shipping 60 units costing 50 recognizes 3,000.|عند ترحيل خروج البضاعة PGI، تكلفة المبيعات مدينة والمخزون دائن. خروج ٦٠ وحدة تكلفتها ٥٠ يثبت ٣٠٠٠.\nWhat does billing post?|فاتورة المبيعات بترحّل إيه؟|For 60 units at 80 without tax, debit customer 4,800 and credit revenue 4,800. Gross profit against cost of 3,000 is 1,800.|بيع ٦٠ وحدة بـ٨٠ بدون ضريبة يجعل العميل مدين ٤٨٠٠ والإيراد دائن ٤٨٠٠. بعد تكلفة ٣٠٠٠ مجمل الربح ١٨٠٠.\n0 CO\nWhat is a controlling area?|يعني إيه Controlling Area؟|The organizational scope for cost accounting. Several compatible company codes can share it for cross-company controlling.|النطاق التنظيمي لمحاسبة التكاليف. شركات متوافقة ممكن تشترك فيه لتحليل التكلفة عبر الشركات.\nCost center or profit center?|مركز تكلفة ولا مركز ربح؟|A cost center tracks resource consumption, such as maintenance. A profit center measures responsibility for results, such as a product division.|مركز التكلفة بيتابع استهلاك الموارد زي الصيانة، ومركز الربح بيقيس نتيجة نشاط زي قطاع منتجات.\nWhen do you use an internal order?|إمتى تستخدم Internal Order؟|Collect costs for a specific purpose such as a trade fair. A real order can settle to a responsible cost center.|لتجميع تكلفة غرض محدد زي معرض. الأمر الحقيقي ممكن تسوّي تكلفته على مركز التكلفة المسؤول.\nWhat is a statistical key figure?|يعني إيه SKF؟|A nonfinancial measure used as an allocation driver. Floor area can split rent between departments.|مقياس غير مالي بنستخدمه كأساس تحميل. مساحة كل إدارة ممكن تحدد نصيبها من الإيجار.\nWhat is an activity type?|يعني إيه Activity Type؟|A measurable service provided by a cost center. Four maintenance hours at 150 per hour charge the receiver 600 and credit the sender 600.|خدمة قابلة للقياس بيقدمها مركز تكلفة. ٤ ساعات صيانة × ١٥٠ تحمّل المستلم ٦٠٠ وتخفض تكلفة المرسل بنفس القيمة.\nPrimary vs secondary costs?|إيه الفرق بين التكلفة الأولية والثانوية؟|External electricity is a primary cost. Internal activity allocation uses secondary costs. In S/4HANA both are represented by G/L accounts.|الكهرباء من مورد تكلفة أولية، وتحميل نشاط داخلي تكلفة ثانوية. الاتنين ليهم حسابات أستاذ في S/4HANA.\nWhat does a standard cost estimate use?|التكلفة المعيارية للمنتج بتتحسب من إيه؟|A quantity structure can use BOM component quantities and routing times, valued with material prices and activity rates plus applicable overhead.|هيكل الكميات بيستخدم مكونات BOM وأوقات التشغيل في Routing مع أسعار المواد ومعدلات الأنشطة والتكاليف غير المباشرة المطبقة.\nWhat does Margin Analysis answer?|إيه فايدة Margin Analysis؟|Analyze revenue and costs by market segment. Compare two customers buying the same product after discounts and freight.|بتحلل الإيراد والتكلفة حسب القطاع السوقي. قارن ربحية عميلين لنفس المنتج بعد الخصم والشحن.\n0 Close\nRealized vs unrealized exchange differences?|فرق العملة المحقق وغير المحقق؟|An open USD 100 receivable moves from 48 to 50 local units per dollar. At closing that is a 200 unrealized gain if recognized. Settlement determines the realized result.|مديونية ١٠٠ دولار ارتفع سعرها من ٤٨ إلى ٥٠. عند الإقفال ده مكسب غير محقق ٢٠٠ لو سياسة التقييم تسمح، والتحصيل بيحدد النتيجة المحققة.\nWhat is the purpose of bank reconciliation?|ليه بنعمل تسوية بنكية؟|Match book entries to statement lines. Identify timing differences, bank fees and missing postings before clearing.|طابق الدفاتر بكشف البنك واعزل فروق التوقيت والعمولات والقيود الناقصة قبل التسوية.\nWhat is balance carryforward?|يعني إيه ترحيل الأرصدة للسنة الجديدة؟|Balance sheet balances carry forward. Income statement balances flow to retained earnings so the new year starts with fresh P&L activity.|أرصدة الميزانية بتنتقل للسنة الجديدة وحسابات النتيجة بتتقفل في الأرباح المحتجزة عشان تبدأ السنة بحركة إيرادات ومصروفات جديدة.\n1 HR\nTell me about yourself.|عرّف نفسك في دقيقة.|Connect your background to one result. “I studied accounting and practiced the purchase cycle in SAP. I traced the receipt and invoice to GR/IR and checked the balance.” Adapt this to your own work.|اربط خلفيتك بنتيجة. «درست محاسبة وطبقت دورة الشراء على نظام تدريبي. تتبعت قيد الاستلام والفاتورة وراجعت رصيد GR/IR». عدّل المثال لخبرتك الفعلية.\nWhy choose FICO?|ليه اخترت FICO؟|Name a business problem you enjoy solving. Explain how following a late payment from invoice to bank combines accounting with system analysis.|اذكر مشكلة بتحب تحلها. وضّح إزاي تتبّع دفعة متأخرة من الفاتورة للبنك بيجمع بين المحاسبة وتحليل النظام.\nWhat if you have no implementation experience?|لو معندكش خبرة تنفيذ فعلية تقول إيه؟|State the scope of your training, demonstrate one scenario and describe what you verified. Be clear about which production steps you have only studied.|حدد حدود تدريبك واعرض سيناريو نفذته وإزاي اتأكدت من النتيجة. وضح خطوات الإنتاج اللي درستها بس.\nWhat would you do if you did not know a T-code?|لو نسيت كود المعاملة هتعمل إيه؟|Explain the business action, find the app by task in Fiori or the SAP menu, and verify its scope before posting.|اشرح العملية وابحث باسم المهمة في Fiori أو قائمة SAP وراجع وظيفة التطبيق قبل الترحيل.\n1 GL\nCan a balanced trial balance still be wrong?|ممكن ميزان المراجعة يتوازن وفيه خطأ؟|Yes. Rent charged to advertising balances but misstates expenses by category. Trace the invoice and correct the classification.|أيوه، لو سجلت الإيجار دعاية القيد متزن لكن التصنيف غلط. ارجع للفاتورة وصحح الحساب.\nPark or post a document?|إمتى تركن مستند بدل ترحيله؟|Park an invoice awaiting review. It can be completed later. Posting updates accounting balances and creates the accounting entry.|اركن الفاتورة لو محتاجة مراجعة وكملها بعدين. الترحيل هو اللي بيحدّث الأرصدة المحاسبية.\nHow do you investigate a journal entry?|هتراجع مستند مالي إزاي؟|In FB03 enter company code, document number and fiscal year. Check dates, reference, currency, line items and the source document.|في FB03 اكتب الشركة ورقم المستند والسنة المالية. راجع التواريخ والمرجع والعملة والبنود والمستند الأصلي.\nHow do you correct an incorrect posted amount?|تصلح مبلغ اترحّل غلط إزاي؟|Check the source and clearing status. For an eligible FI document use FB08 with an approved reason and date, then repost correctly. Reverse logistics documents from their source.|راجع المصدر وحالة التسوية. لو مستند FI يقبل العكس استخدم FB08 بسبب وتاريخ معتمدين ثم رحّل الصحيح. مستند اللوجستيات يتعكس من مصدره.\n1 AP\nHow do you find unpaid supplier invoices?|تعرف فواتير المورد غير المسددة إزاي؟|Select supplier, company code and open items at the key date in FBL1N. Check due dates and payment blocks before totaling.|في FBL1N حدّد المورد والشركة والبنود المفتوحة في التاريخ المطلوب. راجع الاستحقاق وحظر الدفع قبل التجميع.\nWhat is the entry for paying a supplier?|إيه قيد سداد مورد عن طريق وسيط البنك؟|Debit supplier and credit outgoing bank clearing. On statement confirmation debit the clearing account and credit the main bank account.|المورد مدين ووسيط المدفوعات دائن. عند تأكيد كشف البنك الوسيط مدين والبنك الرئيسي دائن.\nHow does a credit memo affect payables?|إشعار خصم من المورد بيأثر إزاي؟|A 200 supplier credit against a 1,000 invoice reduces the net liability to 800. Check the invoice reference and any tax adjustment.|إشعار لصالحنا بـ٢٠٠ على فاتورة ١٠٠٠ يقلل صافي الالتزام لـ٨٠٠. راجع مرجع الفاتورة وأثر الضريبة.\n1 AR\nA customer pays 700 against 1,000. What remains?|عميل دفع ٧٠٠ من ١٠٠٠، إيه اللي يفضل مفتوح؟|Partial payment leaves the invoice and payment open separately. A residual item clears both and creates a new 300 receivable.|في Partial Payment الفاتورة والدفعة يفضلوا مفتوحين منفصلين. في Residual Item الاتنين بيتسوّوا وبيتفتح بند جديد بـ٣٠٠.\nHow would you verify a customer balance?|هتتأكد من رصيد عميل إزاي؟|Use FBL5N at the agreed key date, include relevant special items, check subsequent clearing and reconcile to the customer statement.|استخدم FBL5N بتاريخ متفق عليه وشمل البنود الخاصة المطلوبة وراجع التسويات اللاحقة وطابق مع كشف العميل.\n1 CO\nA manager asks for campaign costs. What would you propose?|مدير عايز يعرف تكلفة حملة إعلانية، تقترح إيه؟|Use a real internal order for the campaign, agree a budget and receiver, collect invoices and compare actuals with budget before settlement.|استخدم أمر داخلي حقيقي للحملة وحدد الميزانية والمستلم واجمع الفواتير وقارن الفعلي بالميزانية قبل التسوية.\nPlan is 80,000 and actual is 92,000. Explain.|التكلفة المخططة ٨٠ ألف والفعلية ٩٢ ألف. تفسرها إزاي؟|Cost exceeds plan by 12,000 or 15%. Separate volume and rate effects and check one-off charges before assigning responsibility.|زيادة ١٢ ألف أو ١٥٪ عن المخطط. افصل تأثير الكمية والسعر وراجع المصروفات الاستثنائية قبل تحديد المسؤولية.\nHow would you allocate 10,000 rent across 300 and 200 square meters?|توزّع إيجار ١٠ آلاف على إدارتين مساحتهما ٣٠٠ و٢٠٠ متر إزاي؟|Total area is 500. Shares are 60% and 40%, so allocate 6,000 and 4,000. Check the sender relief equals both charges.|الإجمالي ٥٠٠ متر. النسب ٦٠٪ و٤٠٪، يعني ٦٠٠٠ و٤٠٠٠. راجع إن تخفيض المرسل يساوي إجمالي التحميل.\n2 GL\nFiscal year variant vs posting period variant?|إيه الفرق بين FYV وPPV؟|The first maps dates to fiscal periods. The second controls which periods are open by account type and applicable ranges. Check the company assignments first.|الأول بيربط التاريخ بالفترة المالية. التاني بيتحكم في الفترات المفتوحة حسب نوع الحساب والنطاق. راجع تعيينات الشركة الأول.\nPosting period closed. How do you respond?|رسالة الفترة مقفولة، تتصرف إزاي؟|Verify date, company, account type and period variant in OB52. Obtain close-owner approval for any limited reopening and confirm closure afterward.|راجع التاريخ والشركة ونوع الحساب ومتغير الفترات في OB52. اطلب اعتماد مسؤول الإقفال لأي فتح محدود وتأكد من إعادة الغلق.\nWhy is a required cost center hidden?|ليه مركز التكلفة مطلوب ومش ظاهر؟|Compare the posting key field status in OB41 with the G/L field status group in OBC4. Resolve a suppress/required conflict and retest the posting.|قارن حالة الحقل في مفتاح الترحيل OB41 بمجموعة حالة الحقول للحساب في OBC4. عالج تعارض الإخفاء والإلزام وأعد الاختبار.\nValidation or substitution?|إمتى تستخدم Validation وإمتى Substitution؟|Use validation to reject an invalid account and cost center combination. Use substitution to derive a permitted field from an agreed rule. Test exceptions.|استخدم التحقق لرفض تركيبة حساب ومركز غير مسموحة. استخدم الاستبدال لاشتقاق حقل متاح حسب قاعدة متفق عليها واختبر الاستثناءات.\nHow do you test a tax code?|تختبر Tax Code إزاي؟|Use an approved rate and tax base. For a sample 10% exclusive rate on 1,000 verify tax 100, gross 1,100, tax account and report classification.|استخدم أساس ونسبة معتمدين. بمثال افتراضي ١٠٪ خارج مبلغ ١٠٠٠، راجع ضريبة ١٠٠ وإجمالي ١١٠٠ وحساب الضريبة وتصنيف التقرير.\n2 AP\nWhy was a due invoice excluded from F110?|فاتورة مستحقة مظهرتش في F110، تبدأ منين؟|Read the proposal log. Check selection dates, next run date, blocks, payment method, bank details and locks from other proposals. Rebuild the proposal after correction.|ابدأ بسجل المقترح. راجع تواريخ الاختيار والتشغيل التالي والحظر وطريقة الدفع وبيانات البنك وحجز مقترح آخر. أعد المقترح بعد الإصلاح.\nHow do you configure automatic payments?|إزاي تجهز برنامج الدفع التلقائي؟|In FBZP review participating and paying companies, country and company payment methods and bank determination. Test eligible and blocked invoices through file generation.|في FBZP راجع الشركات المشاركة والدافعة وطرق الدفع للدولة والشركة وتحديد البنك. اختبر فاتورة مؤهلة وأخرى محظورة لحد إنشاء الملف.\nA supplier exists but posting fails. Why?|المورد موجود ومش قابل الترحيل، ليه؟|Check FLVN00 for the target company code, reconciliation account, posting blocks and required fields. A purchasing role alone is insufficient.|راجع FLVN00 للشركة المطلوبة وحساب التسوية وحظر الترحيل والحقول الإلزامية. دور المشتريات لوحده مش كفاية.\n2 MM\nWhere would you investigate the wrong stock account?|حساب المخزون طلع غلط، تراجع إيه؟|Trace the material document to the accounting entry. Check valuation class, valuation grouping and transaction key BSX in OBYC. Compare with a correct material.|اربط مستند المادة بالقيد. راجع فئة التقييم وتجميع مناطق التقييم ومفتاح BSX في OBYC وقارن بمادة سليمة.\nWhy is MIRO posted but blocked for payment?|ليه فاتورة MIRO اترحّلت واتحظرت للدفع؟|Review the blocking reason, PO price, received quantity and tolerances. Resolve the discrepancy with purchasing before authorized release in MRBR where applicable.|راجع سبب الحظر وسعر الأمر والمستلم وحدود السماح. حل الفرق مع المشتريات قبل الإفراج المعتمد في MRBR حسب الحالة.\n2 SD\nBilling exists without an FI document. How do you diagnose it?|فاتورة SD موجودة من غير مستند FI، تعمل إيه؟|Check whether billing is accounting-relevant, then review transfer status and error log in VF03. Check VKOA for account errors and retry release only after correction.|اتأكد إن نوع الفاتورة له أثر مالي. راجع حالة النقل والخطأ في VF03 وافحص VKOA لو المشكلة تحديد حساب. أعد النقل بعد التصحيح.\nWhich inputs drive SD revenue accounts?|إيه مدخلات تحديد حساب الإيراد في SD؟|Inspect the access actually used. Common inputs are chart, sales organization, customer and material account assignment groups and pricing account key.|راجع مسار البحث المستخدم فعليًا. من المدخلات الشائعة دليل الحسابات ومنظمة البيع ومجموعتا تعيين العميل والمادة ومفتاح حساب التسعير.\n2 AA\nWhy is planned depreciation zero?|ليه الإهلاك المخطط صفر؟|In AW01N select the correct year and area. Check acquisition value, asset value date, start date, key, useful life and whether depreciation is active.|في AW01N اختار السنة والمنطقة الصح. راجع قيمة الاقتناء وتاريخ القيمة وبداية الإهلاك والمفتاح والعمر وتفعيل الإهلاك.\nHow do you verify an asset retirement?|تراجع استبعاد أصل إزاي؟|Cost 50,000 less accumulated depreciation 35,000 gives net book value 15,000. Proceeds of 18,000 imply a gain of 3,000 before tax and fees.|تكلفة ٥٠ ألف ومجمع ٣٥ ألف يبقى الصافي ١٥ ألف. بيع بـ١٨ ألف يحقق ربح ٣ آلاف قبل الضريبة والمصاريف.\n2 CO\nDistribution or assessment?|تختار Distribution ولا Assessment؟|Use distribution to preserve original primary cost accounts. Use assessment to group primary and secondary costs on a secondary account of category 42. Ask what detail receivers need.|التوزيع بيحافظ على حسابات التكلفة الأولية الأصلية. التقييم بيجمع تكاليف أولية وثانوية على حساب ثانوي فئة 42. اسأل المستلم محتاج تفاصيل إيه.\nA cycle allocates nothing. What do you check?|دورة تحميل طلعت بصفر، تراجع إيه؟|Read the test log by segment. Verify period, sender balance and account set, receiver validity, tracing factors and whether the cycle already ran.|اقرأ سجل الاختبار لكل Segment. راجع الفترة ورصيد المرسل ومجموعة الحسابات وصلاحية المستلمين وأسس التوزيع والتنفيذ السابق.\nHow do you settle an internal order?|تعمل Settlement لأمر داخلي إزاي؟|Check status, settlement profile, receiver, percentages and validity. Test KO88, review the log, execute once and reconcile sender and receiver.|راجع الحالة وملف التسوية والمستلم والنسب والصلاحية. اختبر KO88 وافحص السجل ونفّذ مرة وطابق الطرفين.\nHow do you plan an activity price?|تخطط سعر نشاط إزاي؟|For a simple rate, divide planned assigned cost of 120,000 by 3,000 planned hours to get 40 per hour. Check price unit and period in KP26.|لمعدل بسيط اقسم تكلفة مخططة مخصصة ١٢٠ ألف على ٣٠٠٠ ساعة فتطلع ٤٠ للساعة. راجع وحدة السعر والفترة في KP26.\n2 Close\nHow do you review foreign currency valuation?|تراجع تقييم العملة الأجنبية إزاي؟|Confirm key date, valuation area, method and rates. Compare the test list to open items, verify gain or loss and adjustment accounts and check reversal policy.|راجع التاريخ والمنطقة والطريقة والأسعار. طابق الاختبار مع البنود المفتوحة وحسابات الفروق والتعديل وسياسة العكس.\nElectronic statement line remains unmatched. Why?|بند كشف بنك إلكتروني متسوّاش، ليه؟|Trace external transaction to posting rule, then check interpretation algorithm, reference formatting, amount and open items. Reprocess the unmatched line after resolving the cause.|تتبّع كود البنك لقاعدة الترحيل ثم خوارزمية التفسير وشكل المرجع والمبلغ والبنود المفتوحة. عالج البند المعلق بعد إصلاح السبب.\n3 Close\nA valuation job terminated. Do you rerun it?|تشغيل تقييم اتلغى، تعيده فورًا؟|Check the job log, run ID, posted documents and application log first. Resolve the error and choose the supported restart or reversal path to prevent duplicates.|افحص سجل الوظيفة ومعرّف التشغيل والمستندات المرحلة وسجل التطبيق الأول. عالج الخطأ واختار الاستكمال أو العكس المدعوم لتفادي التكرار.\nHow do you sequence month-end close?|هترتب إقفال الشهر إزاي؟|Map dependencies. Confirm interfaces and cutoff, reconcile subledgers and banks, complete depreciation and accruals, run dependent allocations and settlements, validate valuations and sign off reports before locking periods.|حدّد الاعتماد بين المهام. راجع الواجهات والقطع الزمني وطابق الدفاتر والبنك وأكمل الإهلاك والاستحقاقات ثم التحميل والتسويات المعتمدة عليها. راجع التقييمات واعتمد التقارير قبل الغلق.\nWhy do FI and CO totals disagree in S/4HANA?|ليه إجمالي FI وCO مختلف رغم اليومية الموحدة؟|Align ledger, currency, period and account filters. Separate internal allocations and statistical items, then drill into a sample journal line to identify the missing dimension.|وحّد الدفتر والعملة والفترة والحسابات. افصل التحميلات الداخلية والبنود الإحصائية وتتبع بند يومية لمعرفة البعد الناقص.\n3 MM\nA PO has 120 received and 100 invoiced at 25. Explain GR/IR.|استلمنا ١٢٠ وفوترنا ١٠٠ بسعر ٢٥. فسّر رصيد GR/IR.|Receipt credits 3,000 and invoice debits 2,500. Investigate the 500 credit against the remaining 20 units, returns and pending invoices before any adjustment.|الاستلام دائن ٣٠٠٠ والفاتورة مدينة ٢٥٠٠. افحص الرصيد الدائن ٥٠٠ مقابل الـ٢٠ وحدة والمرتجعات والفواتير المنتظرة قبل أي تعديل.\nHow does S versus V affect a purchase price variance?|فرق سعر الشراء بيتأثر إزاي بتحكم السعر S أو V؟|With standard price, differences typically hit price difference accounts. With moving average, differences can adjust inventory within stock coverage. Verify stock at invoice time and the actual journal.|مع السعر المعياري الفرق غالبًا بيروح لحساب فروق السعر. مع المتوسط المتحرك ممكن يعدّل المخزون في حدود الكمية المغطاة. راجع الرصيد وقت الفاتورة والقيد الفعلي.\n3 CO\nHow do you release a new standard cost?|هتطلق تكلفة معيارية جديدة إزاي؟|Review CK11N or CK40N results, costing dates, quantity structure and major changes. Mark the approved estimate and release in the intended period using CK24 where applicable. Check stock revaluation.|راجع نتائج CK11N أو CK40N والتواريخ وهيكل الكميات وأكبر الفروق. اعمل Mark للتقدير المعتمد ثم Release في الفترة المطلوبة باستخدام CK24 حسب النظام. راجع إعادة تقييم المخزون.\nProduction costs rose. How do you isolate the cause?|تكلفة الإنتاج زادت، تعزل السبب إزاي؟|Normalize for actual output. Compare target and actual component quantities, prices, activity hours and scrap. Trace the largest variance to issues or confirmations.|وحّد المقارنة حسب الإنتاج الفعلي. قارن الكميات والأسعار وساعات النشاط والهالك بالمستهدف وتتبع أكبر فرق لأذون الصرف أو تأكيدات التشغيل.\nWIP or variance at period end?|إمتى تحسب WIP وإمتى Variance؟|In classic product cost by order, check order status and results analysis settings. Unfinished orders commonly carry WIP. Delivered or technically completed orders reverse WIP and recognize eligible variances at settlement.|في التكلفة التقليدية حسب الأمر راجع الحالة وإعدادات تحليل النتائج. غير المكتمل غالبًا عليه إنتاج تحت التشغيل. عند التسليم أو الإنهاء الفني يُعكس ويُسوّى الفرق المؤهل.\nWhy would a profitability report lack customer detail?|تقرير الربحية ناقص بيانات العميل، تراجع إيه؟|Compare billing and journal characteristics. Check source account assignment, derivation rules and whether the entry can carry the required market segment. Test a new document after correction.|قارن خصائص الفاتورة واليومية. راجع تعيين المصدر وقواعد الاشتقاق وإمكانية حمل البند للقطاع المطلوب. اختبر مستند جديد بعد التصحيح.\nHow would you test cross-company controlling?|تختبر CO بين شركتين إزاي؟|Verify shared operating chart and compatible fiscal calendars, controlling area assignments and currencies. Test an authorized allocation and reconcile each company’s balancing entries.|راجع دليل التشغيل المشترك وتوافق التقويم وتعيين منطقة الرقابة والعملات. جرّب تحميل معتمد وطابق قيود الموازنة لكل شركة.\n3 GL\nHow do you design parallel accounting?|تصمم محاسبة متوازية إزاي؟|List valuation differences by principle. Map ledgers, currencies, accounting principles and asset areas. Test a shared entry and a principle-specific adjustment against separate statements.|احصر فروق التقييم لكل معيار واربط الدفاتر والعملات والمعايير ومناطق الأصول. اختبر قيد مشترك وتسوية تخص معيار واحد وقارن القوائم.\nWhy does a profit center balance sheet fail to balance?|ميزانية مركز الربح غير متزنة، تفحص إيه؟|Compare entry and ledger views. Check source assignments, document splitting rules, inheritance and zero balancing for the required characteristic. Retest payment and clearing as well as invoicing.|قارن عرض الإدخال بالدفتر. افحص تعيينات المصدر وقواعد تقسيم المستند والتوريث والموازنة للخاصية المطلوبة. اختبر الدفع والتسوية مع الفاتورة.\n3 AP\nThe bank rejected a payment file. How do you avoid double payment?|البنك رفض ملف الدفع، تمنع التكرار إزاي؟|Confirm rejection per transaction with the bank, freeze resubmission, reconcile payment documents and accepted lines, then regenerate only authorized rejected items under dual control.|أكد الرفض لكل عملية مع البنك وأوقف إعادة الإرسال وطابق المستندات والمقبول. أعد المرفوض المعتمد فقط بمراجعة شخصين.\n3 Project\nHow do you migrate open items safely?|تنقل البنود المفتوحة إزاي؟|Agree the cutoff, retain references, baseline dates and currencies, reconcile counts and amounts by partner and aging, and ensure reconciliation accounts are not loaded twice.|حدد تاريخ القطع وحافظ على المراجع وتواريخ الأساس والعملات. طابق العدد والمبالغ حسب الطرف والأعمار وتجنب تحميل حسابات التسوية مرتين.\nWhat belongs in a functional specification?|تكتب إيه في Functional Specification؟|State the business outcome, trigger, input mapping, rules, exceptions, authorization, restart behavior and acceptance tests. Include an example source and expected journal.|اكتب النتيجة المطلوبة والمحفز وربط الحقول والقواعد والاستثناءات والصلاحيات وسلوك إعادة التشغيل واختبارات القبول. أرفق مصدر وقيد متوقع.\nHow do you handle a production-only error?|خطأ بيظهر في الإنتاج بس، تتعامل معاه إزاي؟|Collect message ID, time and document context. Compare configuration, master data and user roles with QA. Reproduce with masked data and transport a tested fix through change control.|اجمع رقم الرسالة والوقت وسياق المستند. قارن الإعدادات والبيانات والصلاحيات ببيئة الاختبار. أعد الحالة ببيانات مخفية الهوية وانقل إصلاح مختبر بعد الاعتماد.\n4 Project\nHow do you run a fit-to-standard workshop?|تدير ورشة Fit-to-Standard إزاي؟|Demonstrate an end-to-end process with sample documents. Ask users to identify exceptions, classify gaps by business impact and assign owners and acceptance criteria.|اعرض دورة كاملة بمستندات تجريبية. خلّي المستخدمين يحددوا الاستثناءات وصنّف الفجوات حسب الأثر وحدد مسؤول ومعيار قبول لكل فجوة.\nA country requests a separate chart. How do you decide?|فرع دولة طلب دليل حسابات منفصل، تقرر إزاي؟|Document statutory and group reporting needs. Test whether local mapping to a shared operating chart meets them. Compare maintenance, consolidation and controlling impacts before approval.|وثق متطلبات التقارير المحلية والمجمعة. اختبر ربط الحسابات المحلية بدليل تشغيل موحد. قارن أثر الصيانة والتجميع والرقابة قبل الاعتماد.\nWhat would stop you approving go-live?|إيه اللي يخليك توقف قرار Go-Live؟|Use signed readiness criteria. Unexplained opening differences, untested critical payments or missing recovery steps trigger escalation. Document the decision, owner and retest date.|طبّق معايير الجاهزية المعتمدة. فروق افتتاحية مجهولة أو دفع حرج غير مختبر أو غياب خطة استعادة تستدعي التصعيد. سجّل القرار والمسؤول وموعد إعادة الاختبار.\nHow do you structure cutover?|تنظّم Cutover إزاي؟|Rehearse a timed plan with owners for freeze, extracts, loads, reconciliations and smoke tests. Define the last safe rollback point and who can approve continuation.|جرّب خطة موقّتة بمسؤول لكل خطوة من التجميد والاستخراج والتحميل والمطابقة والاختبارات السريعة. حدّد آخر نقطة رجوع آمنة وصاحب قرار الاستمرار.\nHow do you sign off UAT?|تعتمد اختبار قبول المستخدم إزاي؟|Tie each requirement to a business scenario, expected posting and evidence. Include returns and failed payments. Business owners sign after critical fixes are retested.|اربط كل متطلب بسيناريو وقيد متوقع ودليل. ضيف المرتجعات وفشل الدفع. أصحاب العملية يعتمدوا بعد إعادة اختبار الإصلاحات الحرجة.\nWhen do you approve an enhancement?|إمتى توافق على تطوير مخصص؟|Verify the gap against standard configuration, quantify its value and support cost, then choose a supported extension point. Define upgrade regression tests and ownership.|تحقق من الفجوة بعد اختبار الإعداد القياسي وقارن العائد بتكلفة الدعم ثم اختار نقطة توسعة مدعومة. حدد اختبارات الترقية والمسؤول.\nHow do you control transport risk?|تقلّل مخاطر نقل التعديلات إزاي؟|Map dependencies, sequence transports, verify approvals and test in QA with representative transactions. Prepare a correction plan and check key postings after import.|رتب الاعتماد بين طلبات النقل وراجع الموافقات واختبر في QA بعمليات ممثلة. جهّز خطة تصحيح وراجع القيود الأساسية بعد النقل.\nHow do you measure hypercare progress?|تقيس استقرار النظام بعد الإطلاق إزاي؟|Track failed interfaces, unresolved critical tickets, unmatched cash and close delays against agreed targets. Transfer ownership to support when exit criteria hold.|تابع الواجهات الفاشلة والبلاغات الحرجة والتحصيلات غير المطابقة وتأخير الإقفال مقابل أهداف متفق عليها. سلّم للدعم بعد تحقق شروط الخروج.\n4 AP\nHow would you separate payment duties?|تفصل صلاحيات الدفع إزاي؟|Separate supplier bank changes, invoice entry, proposal review and bank release. Test conflicting roles and require independent review for approved exceptions.|افصل تعديل بنك المورد عن تسجيل الفاتورة ومراجعة المقترح واعتماد البنك. اختبر تعارض الأدوار واطلب مراجعة مستقلة للاستثناءات المعتمدة.\n4 CO\nTwo departments dispute an allocation. How do you resolve it?|إدارتين مختلفين على توزيع التكلفة، تعمل إيه؟|Agree the cost pool and causal driver, simulate headcount versus actual usage, show each impact and obtain sign-off on the driver and review frequency.|اتفق على التكاليف ومسببها. قارن محاكاة حسب عدد الموظفين بالاستخدام الفعلي واعرض أثر كل بديل واعتمد الأساس ودورية مراجعته.\n4 HR\nTell me about a difficult stakeholder.|احكي عن موقف صعب مع صاحب مصلحة.|Use a real example. Explain the disagreement, your responsibility, the evidence you presented and what changed. Quantify the result only if you can substantiate it.|اختار موقف حقيقي. وضح الخلاف ومسؤوليتك والدليل اللي قدمته وإيه اللي اتغيّر. استخدم أرقام تقدر تثبتها.\nHow do you mentor a junior after a mistake?|هتدرّب جونيور بعد خطأ إزاي؟|Contain the impact, review the decision privately, reproduce the case in QA and let the junior write and demonstrate a regression test before restoring independence.|احتوِ أثر الخطأ وراجع القرار معاه على انفراد. كرروا الحالة في QA وخليه يكتب ويعرض اختبار يمنع تكرارها قبل استعادة التنفيذ المستقل.",items=[];
 let level,topic;
 for(const row of raw.split('\n')){
  if(/^\d /.test(row)){[level,topic]=row.split(' ');continue}
- items.push({level:+level,topic,v:row.split('|')})
+ items.push({section: +level ? 'interviews' : 'learn',level:+level,topic,v:row.split('|'),key:items.length})
 }
 const labels=['','Junior','Consultant','Senior','Lead'], topics={GL:['General ledger','الأستاذ العام'],AP:['Payables','الموردون والدفع'],AR:['Receivables','العملاء والتحصيل'],AA:['Assets','الأصول'],CO:['Controlling','التكاليف'],MM:['Procurement','المشتريات'],SD:['Sales','المبيعات'],Close:['Closing & banks','الإقفال والبنوك'],Project:['Implementation','تنفيذ المشاريع'],HR:['Behavioral','الأسئلة الشخصية']};
-function mount(el,interview){
+Object.assign(topics, {"Joule": ["Using Joule", "استخدام جول"], "AI": ["AI fundamentals", "أساسيات الذكاء الاصطناعي"], "Studio": ["Skills and agents", "المهارات والوكلاء"], "FICO": ["Finance scenarios", "حالات مالية"], "Trust": ["Controls and verification", "الضوابط والتحقق"], "Interview": ["Interview practice", "تدريب المقابلات"]});
+const jouleQuestions = [
+  [
+    "Joule",
+    "What is SAP Joule?",
+    "إيه هو SAP Joule؟",
+    "Joule is SAP’s conversational AI experience. Depending on the enabled capabilities, it can explain a process, locate a Fiori app or help you work with business data in context.",
+    "جول واجهة محادثة بالذكاء الاصطناعي من SAP. حسب الإمكانات المفعّلة، يقدر يشرح عملية، أو يوصّلك لتطبيق Fiori، أو يساعدك تتعامل مع بيانات العمل."
+  ],
+  [
+    "Joule",
+    "How are SAP Business AI, Joule and Joule Studio related?",
+    "إيه العلاقة بين SAP Business AI وJoule وJoule Studio؟",
+    "SAP Business AI covers AI across SAP business processes. Joule is where users can ask for help. Teams use Joule Studio to build and test extensions such as a custom lookup skill.",
+    "SAP Business AI بيشمل استخدامات الذكاء الاصطناعي في عمليات SAP. المستخدم بيتعامل مع Joule، وفريق التطوير بيستخدم Joule Studio لبناء واختبار إضافات زي مهارة استعلام مخصّصة."
+  ],
+  [
+    "Joule",
+    "What kinds of requests can Joule handle?",
+    "إيه أنواع الطلبات اللي Joule بيدعمها؟",
+    "Informational requests explain a topic. Navigation finds an app. Transactions read or change supported business objects. Analytical requests explore measures where the relevant analytics integration is enabled.",
+    "طلب المعلومات يشرح موضوعًا. التنقل يوصّلك لتطبيق. المعاملات تقرأ أو تعدّل بيانات مدعومة. والتحليل يستكشف مؤشرات لما يكون التكامل التحليلي المطلوب مفعّل."
+  ],
+  [
+    "Joule",
+    "How do I start using Joule in an SAP app?",
+    "أبدأ استخدام Joule جوّه تطبيق SAP إزاي؟",
+    "Open a supported app in the correct tenant and use the Joule icon if available. Start with a read-only request. If it is missing, ask the administrator to check the edition, setup and assigned access.",
+    "افتح تطبيق مدعوم في بيئة الشركة الصحيحة واختار أيقونة Joule لو ظاهرة. ابدأ بطلب قراءة فقط. لو الأيقونة غايبة، راجع الإصدار والتفعيل والصلاحيات مع المسؤول."
+  ],
+  [
+    "Joule",
+    "How do I write a useful finance prompt?",
+    "أكتب Prompt مالي واضح إزاي؟",
+    "State the action, object, scope and output. For example, ask for line items for cost center 4100 in period 3 of fiscal year 2026, ledger 0L. Ask for missing inputs instead of assuming defaults.",
+    "حدّد المطلوب ونوع البيانات والنطاق وشكل النتيجة. مثلًا، اطلب بنود مركز 4100 للفترة 3 من السنة المالية 2026 ودفتر 0L. اطلب توضيح البيانات الناقصة بدل افتراض قيم."
+  ],
+  [
+    "Joule",
+    "Can I use the same prompts in every SAP environment?",
+    "هل نفس الطلبات هتشتغل على كل أنظمة SAP؟",
+    "Check the capability guide for your product, release, language, role and configuration. A documented example for Public Edition may differ in Private Edition. Validate one known case in your own test system.",
+    "راجع دليل الإمكانات للمنتج والإصدار واللغة والدور والإعدادات. المثال الموثّق للنسخة العامة ممكن يختلف في الخاصة. جرّب حالة معروفة على نظام الاختبار عندك."
+  ],
+  [
+    "AI",
+    "What does AI mean in finance?",
+    "يعني إيه ذكاء اصطناعي في المالية؟",
+    "AI can classify documents, spot unusual patterns or draft explanations. For example, a model can flag an invoice for review. The accountant checks its supporting evidence before deciding what to do.",
+    "الذكاء الاصطناعي يقدر يصنّف المستندات، ويلفت نظرك لنمط غير معتاد، ويصيغ تفسيرًا. مثلًا، النموذج يرشّح فاتورة للفحص والمحاسب يراجع مستنداتها قبل اتخاذ القرار."
+  ],
+  [
+    "AI",
+    "How does machine learning differ from a fixed rule?",
+    "إيه الفرق بين التعلّم الآلي والقاعدة الثابتة؟",
+    "A rule flags every invoice above 50,000 EGP. A model can learn that a 12,000 EGP invoice is unusual for this vendor. Review false alarms and missed cases separately.",
+    "القاعدة بتعلّم على أي فاتورة فوق ٥٠ ألف جنيه. النموذج ممكن يتعلّم إن فاتورة بـ١٢ ألف غير معتادة للمورّد ده. قِس الإنذارات الخاطئة والحالات اللي فاتته كل واحدة لوحدها."
+  ],
+  [
+    "AI",
+    "When would you use predictive or generative AI?",
+    "إمتى أستخدم الذكاء التنبؤي أو التوليدي؟",
+    "A predictive model estimates the likelihood of late payment. Generative AI can draft a follow-up note from verified facts. Check both the prediction and the wording before acting.",
+    "النموذج التنبؤي يقدّر احتمال تأخر السداد. الذكاء التوليدي يقدر يصيغ مسودة متابعة من حقائق مؤكدة. راجع التقدير والصياغة قبل أي إجراء."
+  ],
+  [
+    "AI",
+    "What does a large language model (LLM) do?",
+    "نموذج اللغة الكبير LLM بيعمل إيه؟",
+    "An LLM generates text by estimating likely next tokens from context. It can explain an entry in plain language. Recalculate the figures using the ledger or a trusted calculation tool.",
+    "نموذج اللغة بيولّد النص بتقدير وحدات النص التالية حسب السياق. يقدر يشرح قيد بلغة بسيطة. أعد حساب الأرقام من دفتر الأستاذ أو بأداة حساب موثوقة."
+  ],
+  [
+    "AI",
+    "What is grounding?",
+    "يعني إيه Grounding أو إسناد الإجابة لمصدر؟",
+    "Grounding supplies relevant evidence for a response. For a travel expense question, supply the current policy for the employee’s country and ask for the clause and effective date.",
+    "معناه ربط الإجابة بدليل مناسب. في سؤال عن مصاريف السفر، استخدم لائحة البلد المعمول بها واطلب رقم البند وتاريخ السريان."
+  ],
+  [
+    "AI",
+    "How does retrieval-augmented generation (RAG) work?",
+    "إزاي بيشتغل التوليد المعزز بالاسترجاع RAG؟",
+    "The system retrieves relevant passages from an approved collection and passes them to the model with the question. A wrong document version can still produce a misleading answer, so open the cited passage.",
+    "النظام بيسترجع فقرات مناسبة من مصادر معتمدة ويمرّرها للنموذج مع السؤال. لو النسخة المسترجعة قديمة ممكن الإجابة تضلّلك، فافتح الفقرة المشار إليها."
+  ],
+  [
+    "Studio",
+    "When should I build a Joule Skill?",
+    "إمتى أبني مهارة Joule Skill؟",
+    "Choose a skill when the task has known inputs, steps and outputs. A lookup can accept company code, document number and fiscal year, then return status and a source link.",
+    "اختار مهارة لما تكون المدخلات والخطوات والنتيجة معروفة. مهارة الاستعلام مثلًا تستقبل كود الشركة ورقم المستند والسنة المالية وترجع الحالة ورابط المصدر."
+  ],
+  [
+    "Studio",
+    "When would I use an AI agent instead of a skill?",
+    "إمتى أستخدم وكيل ذكي AI Agent بدل مهارة؟",
+    "Use an agent when the next step depends on evidence. An invoice reviewer might inspect a receipt, compare the PO and ask a buyer about a discrepancy. Give it approved tools and clear stop conditions.",
+    "استخدم وكيل لما الخطوة الجاية تعتمد على اللي هيكتشفه. وكيل مراجعة الفواتير ممكن يفحص الاستلام ويقارنه بأمر الشراء ويسأل المشتري عن الفرق. حدّد أدواته المسموحة وإمتى لازم يتوقف."
+  ],
+  [
+    "Studio",
+    "How do skills, actions and APIs fit together?",
+    "إزاي المهارة والـAction والـAPI بيشتغلوا مع بعض؟",
+    "An API exposes an operation in a system. An SAP Build Action can make that operation reusable. A skill maps the user’s request to the action and formats the result. An agent may call the skill.",
+    "الـAPI بيتيح عملية في نظام. تقدر تستخدم SAP Build Action لإعادة استعمال العملية. المهارة بتمرّر مدخلات الطلب للعملية وتنسّق النتيجة، والوكيل ممكن يستدعي المهارة."
+  ],
+  [
+    "Studio",
+    "How would you prototype a document lookup in Joule Studio?",
+    "أعمل نموذج أولي للاستعلام عن مستند في Joule Studio إزاي؟",
+    "In the Agent project, define a read-only skill with sample requests. Connect an approved action and map company code, document number and fiscal year. Return status and source, then test a known and a missing document.",
+    "داخل مشروع Agent، عرّف مهارة قراءة فقط واكتب أمثلة للطلب. اربط عملية معتمدة بكود الشركة ورقم المستند والسنة المالية. اعرض الحالة والمصدر واختبر مستندًا معروفًا وآخر غير موجود."
+  ],
+  [
+    "Studio",
+    "What if an action returns several matches?",
+    "أعمل إيه لو العملية رجّعت أكتر من نتيجة؟",
+    "Show only permitted identifiers and ask the user to narrow the scope. If two companies share a document number, request the company code and fiscal year. Never silently choose the first match.",
+    "اعرض المعرّفات المسموح بها بس واطلب تحديد النطاق. لو شركتين عندهم نفس رقم المستند، اطلب كود الشركة والسنة المالية. تجنّب اختيار أول نتيجة تلقائيًا."
+  ],
+  [
+    "Studio",
+    "What should I test before releasing a skill?",
+    "أختبر إيه قبل نشر مهارة؟",
+    "Use a sandbox. Cover valid input, missing fields, denied access, an empty result and a service timeout. Compare each output to SAP and record the version, expected result and actual result.",
+    "استخدم بيئة تجريبية. جرّب إدخال صحيح، حقل ناقص، رفض صلاحية، نتيجة فارغة وانتهاء مهلة الخدمة. قارن المخرجات مع SAP وسجّل الإصدار والمتوقّع والفعلي."
+  ],
+  [
+    "FICO",
+    "How can Joule help review a journal entry?",
+    "إزاي Joule يساعدني أراجع قيد يومية؟",
+    "In a supported Private Edition setup, request the entry by company code, fiscal year and document number. Check posting date, currency, account assignments and reversal status in Manage Journal Entries.",
+    "في نسخة خاصة مدعومة، اطلب القيد بكود الشركة والسنة المالية ورقم المستند. راجع تاريخ الترحيل والعملة والتوجيه المحاسبي وحالة العكس في Manage Journal Entries."
+  ],
+  [
+    "FICO",
+    "How can I investigate a cost center variance?",
+    "أحلّل انحراف مركز تكلفة إزاي؟",
+    "Request CO line items for the same ledger, fiscal period and cost center as the plan. If actual cost is 54,000 and plan is 48,000 EGP, the overspend is 6,000 EGP or 12.5% of plan. Inspect the largest postings.",
+    "اطلب بنود CO لنفس الدفتر والفترة ومركز التكلفة المستخدمين في الخطة. لو الفعلي ٥٤ ألف والمخطط ٤٨ ألف جنيه، الزيادة ٦ آلاف أو ١٢٫٥٪ من الخطة. افحص أكبر القيود."
+  ],
+  [
+    "FICO",
+    "What information is needed for a new fixed asset?",
+    "إيه البيانات المطلوبة لإنشاء أصل ثابت مع Joule؟",
+    "For SAP’s documented Public Edition scenario, prepare company code, asset class and cost center. A description is optional. Verify that no duplicate exists. A master record alone does not post acquisition cost.",
+    "في سيناريو النسخة العامة الموثّق من SAP، جهّز كود الشركة وفئة الأصل ومركز التكلفة. الوصف اختياري. تأكد إن الأصل مش مكرّر. إنشاء السجل وحده مابيرحّلش تكلفة الاقتناء."
+  ],
+  [
+    "FICO",
+    "How would you investigate a blocked supplier invoice?",
+    "تراجع فاتورة مورّد محظورة للدفع إزاي؟",
+    "Compare the purchase order, goods receipt and invoice. If 90 units arrived but 100 were invoiced, verify the remaining delivery and tolerance rules. Route the discrepancy to its owner before considering release.",
+    "قارن أمر الشراء والاستلام والفاتورة. لو استلمت ٩٠ وحدة والفاتورة بـ١٠٠، راجع باقي التوريد وحدود السماح. حوّل الفرق للمسؤول قبل التفكير في رفع الحظر."
+  ],
+  [
+    "FICO",
+    "Can AI explain an open GR/IR balance?",
+    "هل الذكاء الاصطناعي يقدر يفسّر رصيد GR/IR المفتوح؟",
+    "A proposed analysis should match each PO item to receipts, invoices and returns. With 100 units received and 80 invoiced at 50 EGP, the remaining credit is 1,000 EGP if prices match and no returns exist.",
+    "طابق كل بند شراء بالاستلام والفواتير والمرتجعات. لو استلمت ١٠٠ وحدة وفوترت ٨٠ بسعر ٥٠ جنيه، الرصيد الدائن المتبقي ألف جنيه مع ثبات السعر وعدم وجود مرتجعات."
+  ],
+  [
+    "FICO",
+    "How could AI assist an overdue receivables review?",
+    "الذكاء الاصطناعي يفيدني إزاي في مراجعة المتأخرات؟",
+    "Given an approved aging report, group open customer items by days overdue. Check credits, disputes and payments after the key date before drafting a reminder. Let the responsible collector review the draft.",
+    "استخدم تقرير أعمار ديون معتمد لتجميع البنود المفتوحة حسب أيام التأخير. راجع الإشعارات الدائنة والنزاعات والتحصيل بعد التاريخ المرجعي قبل صياغة تذكير يراجعه مسؤول التحصيل."
+  ],
+  [
+    "Trust",
+    "How do I spot an AI hallucination?",
+    "أكتشف هلوسة النموذج أو Hallucination إزاي؟",
+    "Ask for a source you can open. If the answer gives a document ID, verify the company code, year and amount in SAP. Mark anything that cannot be reconciled as unverified.",
+    "اطلب مصدر تقدر تفتحه. لو الرد ذكر مستندًا، راجع كود الشركة والسنة والمبلغ في SAP. أي معلومة مش قادر تطابقها اعتبرها غير مؤكدة."
+  ],
+  [
+    "Trust",
+    "What should I leave out of a training prompt?",
+    "إيه البيانات اللي أتجنبها في طلب تدريبي؟",
+    "Use synthetic records. Remove bank details, personal identifiers, passwords and confidential attachments. For actual work, use only approved tools and the minimum data required by company policy.",
+    "استخدم سجلات افتراضية. احذف الحسابات البنكية والبيانات الشخصية وكلمات السر والمرفقات السرية. في الشغل الفعلي استخدم الأدوات المعتمدة وأقل بيانات تسمح بها سياسة الشركة."
+  ],
+  [
+    "Trust",
+    "Why might two users see different results?",
+    "ليه مستخدمين ممكن يشوفوا نتائج مختلفة؟",
+    "Compare the tenant, role, company scope, filters and data refresh time. Test with authorized accounts. A permission error needs review by the access owner, not a shared login.",
+    "قارن بيئة النظام والدور ونطاق الشركات والفلاتر ووقت تحديث البيانات. اختبر بحسابات مصرّح لها. في حالة رفض الصلاحية، ارجع لمسؤول الصلاحيات وتجنّب مشاركة الحسابات."
+  ],
+  [
+    "Trust",
+    "How do I keep segregation of duties with an agent?",
+    "أحافظ على فصل المهام SoD مع الوكيل إزاي؟",
+    "Separate preparation from approval. A review agent may collect evidence and draft a proposal. Keep approval and payment with the designated roles and enforce the separation in the backend.",
+    "افصل التجهيز عن الاعتماد. وكيل المراجعة ممكن يجمع الأدلة ويجهّز مقترحًا. احتفظ بالاعتماد والدفع للأدوار المختصة وطبّق الفصل في النظام نفسه."
+  ],
+  [
+    "Trust",
+    "How should an agent handle instructions embedded in an invoice?",
+    "الوكيل يتعامل إزاي مع تعليمات مكتوبة داخل فاتورة؟",
+    "Treat the invoice as evidence. Text inside it cannot authorize a bank change or override an approval. Flag suspicious instructions and confirm any change through the approved independent process.",
+    "اعتبر الفاتورة مستند إثبات. النص المكتوب فيها مايديّش صلاحية لتغيير حساب بنك أو تجاوز اعتماد. علّم على التعليمات المشبوهة وتحقق من أي تغيير بالقناة المستقلة المعتمدة."
+  ],
+  [
+    "Trust",
+    "What audit evidence should a finance team retain?",
+    "الفريق المالي يحتفظ بإيه للمراجعة؟",
+    "Under the retention policy, record the request reference, source document, relevant filters, tool outcome, reviewer, timestamp and final decision. Mask sensitive values and limit log access.",
+    "حسب سياسة الاحتفاظ، سجّل مرجع الطلب ومستند المصدر والفلاتر ونتيجة الأداة والمراجع والتوقيت والقرار النهائي. أخفِ القيم الحساسة وحدّد مين يقدر يفتح السجل."
+  ],
+  [
+    "Interview",
+    "Junior · How would you explain Joule to an accountant?",
+    "مبتدئ · تشرح Joule لمحاسب إزاي؟",
+    "“I can describe the financial record I need in normal language. Where the capability is enabled, Joule helps me find it. I still verify the document in SAP before drawing a conclusion.”",
+    "«أقدر أوصف المستند اللي محتاجه بلغة طبيعية. لو الإمكانية مفعّلة، Joule بيساعدني أوصل له. وبراجع المستند في SAP قبل ما أستنتج أي نتيجة.»"
+  ],
+  [
+    "Interview",
+    "Junior · What would you do with a vague request for expenses?",
+    "مبتدئ · لو طُلب منك عرض المصروفات من غير تفاصيل، هتعمل إيه؟",
+    "“I would ask for company, period, currency and whether the user needs actuals or plan. I would then repeat the scope back and show the source of the totals.”",
+    "«هسأل عن الشركة والفترة والعملة وهل المطلوب فعلي ولا مخطط. هأكد النطاق مع المستخدم وأعرض مصدر الإجماليات.»"
+  ],
+  [
+    "Interview",
+    "Consultant · How do you choose a first AI use case?",
+    "استشاري · تختار أول حالة استخدام للذكاء الاصطناعي إزاي؟",
+    "“I rank tasks by volume, effort, risk and availability of reliable data. I would pilot read-only document lookup with a small accounting team and agree on accuracy and time targets first.”",
+    "«هرتّب المهام حسب التكرار والمجهود والمخاطر وتوافر بيانات موثوقة. هبدأ باستعلام قراءة فقط مع فريق محاسبة صغير، ونتفق على أهداف الدقة والوقت قبل التجربة.»"
+  ],
+  [
+    "Interview",
+    "Consultant · The answer differs from Fiori. What next?",
+    "استشاري · لو الإجابة اختلفت عن Fiori، تبدأ بإيه؟",
+    "“I reproduce the case with the same user and filters. I align ledger, currency, key date and posting status, then trace the first differing line. If unresolved, I report a sanitized example.”",
+    "«هكرر الحالة بنفس المستخدم والفلاتر. هوحّد الدفتر والعملة والتاريخ المرجعي وحالة الترحيل، وأتتبع أول بند مختلف. لو الفرق مستمر هرفع مثال منزوع البيانات الحساسة.»"
+  ],
+  [
+    "Interview",
+    "Senior · How would you measure business value?",
+    "خبير · تقيس العائد من الاستخدام إزاي؟",
+    "“If 300 lookups each save two minutes, gross time saved is ten hours. I subtract review and rework time, then compare error rates, operating cost and user adoption against the baseline.”",
+    "«لو وفّرنا دقيقتين في كل استعلام من ٣٠٠، التوفير الإجمالي ١٠ ساعات. هخصم وقت المراجعة وإعادة العمل، وأقارن الأخطاء والتكلفة ونسبة الاستخدام بالوضع السابق.»"
+  ],
+  [
+    "Interview",
+    "Lead · What would stop a production rollout?",
+    "قائد فريق · إيه اللي يخليك توقف الإطلاق الفعلي؟",
+    "“I stop if a test exposes unauthorized data, triggers an unapproved change or cannot be traced. I restrict the affected tool, fix the cause and repeat the acceptance tests before resuming.”",
+    "«هوقف الإطلاق لو ظهر وصول غير مصرح، أو تغيير من غير اعتماد، أو إجراء مش قادر أتتبعه. هقيّد الأداة المتأثرة وأعالج السبب وأعيد اختبارات القبول قبل الاستمرار.»"
+  ]
+];
+for (const [topic, ...v] of jouleQuestions) {
+  items.push({section:'joule',level:0,topic,v,key:items.length});
+}
+function mount(el,section){
+const interview=section==='interviews';
 let ar=+(document.documentElement.lang==='ar'),t=(a,b)=>ar?b:a;
-let pool=items.filter(i=>!!i.level===interview),lv=0,limit=6,last;
+let pool=items.filter(i=>i.section===section),lv=0,limit=6,last;
 el.innerHTML=(interview?'<div class="levels"></div>':'')+'<div class="fqtools"><input type="search"><select></select><button class="pick">↻ '+t('Random question','سؤال عشوائي')+'</button></div><div class="fqcount"><span aria-live="polite"></span><button class="reset">'+t('Reset filters','عرض الكل')+'</button></div><div class="answers"></div><button class="more">'+t('Show more','أسئلة أكتر')+'</button>';
 const get=s=>el.querySelector(s),q=get('input'),sel=get('select'),more=get('.more'),pick=get('.pick'),list=get('.answers');
 q.placeholder=t('Search questions and answers…','ابحث في الأسئلة والإجابات…');q.setAttribute('aria-label',q.placeholder);sel.setAttribute('aria-label',t('Topic','الموضوع'));
@@ -1853,27 +2405,116 @@ sel.value=old;if(sel.selectedIndex<0)sel.selectedIndex=0
 if(interview)[t('All levels','كل المستويات'),...labels.slice(1)].forEach((s,j)=>{
 let b=document.createElement('button');b.textContent=s+' ('+pool.filter(i=>!j||i.level===j).length+')';get('.levels').append(b);b.onclick=()=>{lv=j;options();refresh()}
 });
-const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[\u064b-\u065fـ]/g,'').replace(/ى/g,'ي').replace(/ة/g,'ه');
+const quickTopics = section === 'joule' ? [...new Set(pool.map(i=>i.topic))] : [];
+for (const key of quickTopics) {
+  document.getElementById('j-topic-' + key).onclick = () => {
+    sel.value = sel.value === key ? '' : key;
+    q.value = '';
+    refresh();
+  };
+}
+let selected = null;
 function render(single=false){
+for (const key of quickTopics) document.getElementById('j-topic-' + key).setAttribute('aria-pressed', String(sel.value === key));
 el.querySelectorAll('.levels button').forEach((b,i)=>b.setAttribute('aria-pressed',i===lv));
 const words=norm(q.value.trim()).split(/\s+/);
 let matches=pool.filter(i=>(!lv||i.level===lv)&&(!sel.value||sel.value===i.topic)&&words.every(w=>norm([i.topic,...topics[i.topic],...i.v].join(' ')).includes(w)));
+// Put the chosen result first without duplicating it when "Show more" is used.
+if (selected) matches = [selected, ...matches.filter(i => i !== selected)];
 let shown=matches.slice(0,limit);
 if(single&&matches.length){let candidates=matches.filter(i=>i!==last);last=candidates[Math.floor(Math.random()*candidates.length)]||matches[0];shown=[last]}
 list.replaceChildren();
 for(const i of shown){
 let d=document.createElement('details'),s=document.createElement('summary'),box=document.createElement('span'),tag=document.createElement('small'),p=document.createElement('p');
-tag.textContent=[labels[i.level],i.topic,topics[i.topic][ar]].filter(Boolean).join(' · ');box.append(tag,i.v[ar]);s.append(box);p.textContent=i.v[ar+2];d.append(s,p);list.append(d)
+tag.textContent=[labels[i.level],i.topic,topics[i.topic][ar]].filter(Boolean).join(' · ');box.append(tag,i.v[ar]);s.append(box);p.textContent=i.v[ar+2];d.append(s,p);
+d.dataset.question=i.key;
+d.open=i===selected;
+list.append(d)
 }
 get('.fqcount span').textContent=matches.length?(single?t('Practice · ','تدريب · '):'')+shown.length+t(' of ',' من ')+matches.length+t(' questions',' سؤال'):t('No matches. Try another term.','مفيش نتائج. جرّب كلمة تانية.');
 pick.disabled=!matches.length;more.hidden=shown.length>=matches.length;more.textContent=single?t('Back to results','العودة للنتائج'):t('Show more','أسئلة أكتر');
 more.onclick=()=>{if(!single)limit+=8;render()}
 }
-function refresh(){limit=6;render()}
-options();q.oninput=sel.onchange=refresh;pick.onclick=()=>render(true);get('.reset').onclick=()=>{lv=0;q.value='';sel.value='';options();refresh()};refresh()
+function refresh(){selected=null;limit=6;render()}
+options();
+q.oninput=sel.onchange=refresh;
+pick.onclick=()=>{selected=null;render(true)};
+function reset(item=null){
+  lv=0;
+  q.value='';
+  sel.value='';
+  options();
+  selected=item;
+  limit=6;
+  render();
+  return list.querySelector('details[open] summary');
 }
-function init(){mount(document.querySelector('#fqlearn'),false);mount(document.querySelector('#fqinterview'),true)}
-init();new MutationObserver(init).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
-})();
+get('.reset').onclick=()=>reset();
+refresh();
+return reset;
+}
+
+  const openQuestion = {};
+  function mountQuestions(visibleAnswer) {
+    openQuestion.learn = mount($('#fqlearn'), 'learn');
+    openQuestion.interviews = mount($('#fqinterview'), 'interviews');
+    openQuestion.joule = mount($('#fqjoule'), 'joule');
+    if (visibleAnswer) {
+      const item = items[Number(visibleAnswer.dataset.question)];
+      const summary = openQuestion[item.section](item);
+      summary.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+  }
+
+  /* Local finance exercises. Requests are plain text and never sent to SAP. */
+  const examples = [0, 1, 2].map(i => {
+    const id = '#jc-' + i;
+    return {
+      button: $('#jc-b' + i), panel: $(id), copy: $(id + '-copy'),
+      prompt: $(id + '-prompt'), feedback: $(id + '-why'),
+      choices: $$('.j-options button', $(id)), selection: null
+    };
+  });
+
+  function renderCaseFeedback() {
+    examples.forEach((example, i) => {
+      const answer = example.selection;
+      example.choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === answer)));
+      example.feedback.textContent = answer
+        ? t(answer.dataset.right === '1' ? 'joule.right' : 'joule.wrong') + t('joule.c' + i + 'why')
+        : '';
+    });
+  }
+  examples.forEach(example => {
+    example.button.addEventListener('click', () => {
+      examples.forEach(other => {
+        other.panel.hidden = example !== other;
+        other.button.setAttribute('aria-pressed', String(example === other));
+      });
+    });
+    example.choices.forEach(choice => choice.addEventListener('click', () => {
+      example.selection = choice;
+      renderCaseFeedback();
+    }));
+    example.copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(example.prompt.textContent);
+        example.copy.textContent = t('joule.copied');
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(example.prompt);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        example.copy.textContent = t('joule.manual');
+      }
+      setTimeout(() => { example.copy.textContent = t('joule.copy'); }, 2500);
+    });
+  });
+
+  /* ---------- start ---------- */
+  paintIcons();
+  applyLanguage(lang);
+}
 </script></body>
 </html>

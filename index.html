@@ -479,13 +479,59 @@ html[dir="rtl"] .c-ltr { text-align: end; }
 .form label { display: grid; gap: 8px; font-weight: 700; color: var(--navy); font-size: 14.5px; }
 .form input, .form textarea { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-alt); font: 16px var(--body); color: var(--ink); resize: vertical; transition: border-color .2s, box-shadow .2s, background .2s; }
 .form input:focus, .form textarea:focus { outline: 0; border-color: var(--royal); background: #fff; box-shadow: 0 0 0 4px rgba(30, 63, 168, .12); }
-.form .btn { justify-self: start; }
-.form .hp { display: none; }
-.form-status { font-weight: 600; font-size: 14.5px; min-height: 1.5em; }
-.form-status.ok { color: var(--green-dk); }
-.form-status.err { color: #C62828; }
-@media (max-width: 880px) { .contact { grid-template-columns: 1fr; } }
-@media (max-width: 420px) { .form .btn { justify-self: stretch; } }
+.form { container-type: inline-size; gap: 15px; }
+.request-types { margin: 0; padding: 0; border: 0; }
+.request-types legend { padding: 0; margin-bottom: 8px; color: var(--navy); font-size: 14.5px; font-weight: 700; }
+.request-options, .contact-details, .contact-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.request-options { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.request-options label { position: relative; cursor: pointer; }
+.request-options input { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; opacity: 0; margin: 0; }
+.request-options label > span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px 4px; background: white; border: 1px solid #cbd5e7; border-radius: 12px; font-size: 14px; line-height: 1.4; text-align: center; overflow-wrap: anywhere; }
+.request-options .ico { color: var(--royal); }
+.request-options label:hover > span { border-color: var(--royal); }
+.request-options input:checked + span { color: white; background: var(--royal); border-color: var(--royal); }
+.request-options input:checked + span .ico { color: inherit; }
+.request-options input:focus-visible + span { outline: 3px solid var(--amber); outline-offset: 2px; }
+.contact-details label { grid-template-rows: 1fr auto; align-items: end; }
+.form input:not([type=radio]), .form textarea { padding: 12px; line-height: 1.45; }
+.form textarea { min-height: 108px; }
+.contact-note, .form-status { color: var(--muted); font-size: 14px; line-height: 1.55; text-align: center; }
+.contact-actions .btn { padding: 10px 8px; border-radius: 12px; line-height: 1.45; color: white; }
+.contact-wa { background: #087650; }
+.contact-wa:hover { background: #05583e; }
+.contact-mail { background: var(--navy); }
+.contact-mail:hover { background: var(--royal); }
+.contact-copy { justify-self: center; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin: -6px 0; padding: 6px 12px; border: none; background: transparent; color: var(--royal); cursor: pointer; font: 700 14px var(--body); }
+.contact-copy:hover { text-decoration: underline; }
+.contact-copy .ico { width: 17px; height: 17px; }
+.form-status:empty { margin-top: -15px; }
+.form-status.ok { color: #056344; }
+.form-status.err { color: #a71a27; }
+.form [aria-invalid=true]:not([type=radio]), .request-types:has([aria-invalid=true]) label > span { border-color: #b91c1c; }
+@media (max-width: 880px) {
+  .contact { grid-template-columns: 1fr; gap: 22px; }
+  .contact-info { display: contents; }
+  .contact-info .sub { margin-bottom: 0; }
+  .contact-info .kicker { margin-bottom: -10px; }
+  .contact-info h2 { margin-bottom: -10px; }
+  .contact-list { order: 1; }
+}
+@container (max-width: 460px) {
+  .contact-details { grid-template-columns: 1fr; }
+  .request-options label > span { font-size: 13px; }
+}
+@container (max-width: 350px) {
+  .contact-actions { grid-template-columns: 1fr; gap: 9px; }
+  .request-options { gap: 5px; }
+}
+@media (max-width: 480px) {
+  .form { padding: 16px; border-radius: 18px; gap: 13px; }
+  .form-status:empty { margin-top: -13px; }
+  #contact { padding-block: 46px; }
+}
+#contact-error { text-align: start; margin-top: -8px; }
+.form [dir=auto]:placeholder-shown { text-align: left; }
+html[dir=rtl] .form [dir=auto]:placeholder-shown { text-align: right; }
 
 /* ======================= FOOTER ======================= */
 .footer { background: var(--navy); color: #C2D0F5; padding: 56px 0 24px; }
@@ -902,24 +948,41 @@ html:has(#search-modal:not([hidden])) { overflow: hidden; }
     <!-- ======================= 10. CONTACT ======================= -->
     <section class="section alt" id="contact">
       <div class="wrap contact">
-        <div class="contact-info reveal">
+        <div class="contact-info">
           <p class="kicker" data-i18n="contact.kicker">Contact</p>
           <h2 data-i18n="contact.title">Let's talk</h2>
-          <p class="sub" data-i18n="contact.intro">Have a role, a project or a question about SAP FI/CO? Send me a message.</p>
+          <p class="sub" data-i18n="contact.intro">Have an SAP role, a freelance project or a question? Tell me a little about it.</p>
           <ul class="contact-list" id="contact-list"><!-- email, WhatsApp, LinkedIn, location --></ul>
         </div>
 
-        <!-- Form posts to Formspree when SITE.formspreeId is set in js/content.js; otherwise it opens the visitor's email app -->
         <form class="form reveal" id="contact-form" novalidate>
-          <label><span data-i18n="contact.name">Name</span>
-            <input name="name" type="text" required autocomplete="name" data-i18n-ph="contact.namePh"></label>
-          <label><span data-i18n="contact.email">Email</span>
-            <input name="email" type="email" required autocomplete="email" data-i18n-ph="contact.emailPh"></label>
+          <fieldset class="request-types">
+            <legend data-i18n="contact.request">Request type</legend>
+            <div class="request-options">
+              <label><input type="radio" name="request" value="job" required>
+                <span><i class="ico" data-icon="briefcase"></i><span data-i18n="contact.job">SAP job</span></span></label>
+              <label><input type="radio" name="request" value="project" required>
+                <span><i class="ico" data-icon="layers"></i><span data-i18n="contact.project">Freelance project</span></span></label>
+              <label><input type="radio" name="request" value="other" required>
+                <span><i class="ico" data-icon="chat"></i><span data-i18n="contact.other">Other inquiry</span></span></label>
+            </div>
+          </fieldset>
+          <div class="contact-details">
+            <label><span data-i18n="contact.name">Name</span>
+              <input name="name" type="text" dir="auto" required autocomplete="name" data-i18n-ph="contact.namePh"></label>
+            <label><span data-i18n="contact.reply">Email (optional for WhatsApp)</span>
+              <input name="email" type="email" dir="ltr" autocomplete="email" autocapitalize="none" spellcheck="false" data-i18n-ph="contact.emailPh"></label>
+          </div>
           <label><span data-i18n="contact.message">Message</span>
-            <textarea name="message" rows="5" required data-i18n-ph="contact.messagePh"></textarea></label>
-          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn-amber" type="submit"><span data-i18n="contact.send">Send message</span> <span class="ico" data-icon="send"></span></button>
-          <p class="form-status" id="form-status" role="status"></p>
+            <textarea name="message" dir="auto" rows="4" required data-i18n-ph="contact.messagePh"></textarea></label>
+          <p class="contact-note" id="contact-note" data-i18n="contact.note">Choose an app, review your draft, then press Send there.</p>
+          <div class="contact-actions">
+            <button class="btn contact-wa" type="button" data-channel="whatsapp" aria-describedby="contact-note"><span class="ico" data-icon="whatsapp"></span><span data-i18n="contact.openWA">Open WhatsApp</span></button>
+            <button class="btn contact-mail" type="button" data-channel="email" aria-describedby="contact-note"><span class="ico" data-icon="mail"></span><span data-i18n="contact.openMail">Open email</span></button>
+          </div>
+          <button class="contact-copy" type="button" data-channel="copy"><span class="ico" data-icon="copy"></span><span data-i18n="contact.copy">Copy message</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <textarea id="manual-draft" dir="auto" rows="6" readonly hidden data-i18n-aria="contact.copy"></textarea>
         </form>
       </div>
     </section>
@@ -974,7 +1037,7 @@ html:has(#search-modal:not([hidden])) { overflow: hidden; }
 /* =====================================================================
    SITE CONTENT — edit this file to update texts, numbers and certificates.
    ---------------------------------------------------------------------
-   • SITE      : contact details, CV file and the Formspree form id.
+   • SITE      : contact details and CV file.
    • STATS     : the count-up numbers under the hero.
    • TCODES    : the T-code list used by the "Learn FICO" table.
    • I18N.en   : every English text on the page.
@@ -987,11 +1050,7 @@ const SITE = {
   phone: '+20 109 861 6397',
   whatsapp: 'https://wa.me/201098616397',
   linkedin: 'https://www.linkedin.com/in/saleh-salama-7b97b9352',
-  cv: 'Saleh_Salama_CV.pdf?v=20261223fi100',
-  /* Contact form: create a free form at https://formspree.io and paste its id
-     here (the part after /f/ in the form URL, e.g. 'xyzabcde').
-     While it stays 'YOUR_FORM_ID', the form opens the visitor's email app instead. */
-  formspreeId: 'YOUR_FORM_ID'
+  cv: 'Saleh_Salama_CV.pdf?v=20261223fi100'
 };
 
 /* Count-up numbers. "key" points to the label in I18N.<lang>.stats */
@@ -1246,14 +1305,20 @@ const I18N = {
     contact: {
       kicker: 'Contact',
       title: 'Let\'s talk',
-      intro: 'Have a role, a project or a question about SAP FI/CO? Send me a message.',
-      name: 'Name', email: 'Email', message: 'Message', send: 'Send message',
-      namePh: 'Your name', emailPh: 'you@example.com', messagePh: 'How can I help?',
-      sending: 'Sending…',
-      success: 'Thank you! Your message was sent. I\'ll get back to you soon.',
-      error: 'The message could not be sent. Please email me directly at Salamasaleh3@gmail.com.',
-      mailto: 'Your email app is opening with your message. If it doesn\'t, email me at Salamasaleh3@gmail.com.',
-      invalid: 'Please fill in your name, a valid email and a message.',
+      intro: 'Have an SAP role, a freelance project or a question? Tell me a little about it.',
+      request: 'Request type', job: 'SAP job', project: 'Freelance project', other: 'Other inquiry',
+      name: 'Name', email: 'Email', reply: 'Email (optional for WhatsApp)', message: 'Message',
+      namePh: 'Your name', emailPh: 'you@example.com', messagePh: 'What would you like to discuss?',
+      note: 'Choose an app, review your draft, then press Send there.',
+      openWA: 'Open WhatsApp', openMail: 'Open email', copy: 'Copy message',
+      needType: 'Choose a request type.', needName: 'Enter your name.',
+      needEmail: 'Enter your email address to continue by email.',
+      badEmail: 'Check your email address, for example name@example.com.',
+      needMessage: 'Write a message first.',
+      copied: 'Message copied. Paste it into WhatsApp or your email app.',
+      manual: 'Select and copy the text below, then paste it into your app.',
+      longDraft: 'This message may be too long for a link. Copy the full text below and paste it using the direct WhatsApp or email link in Contact.',
+      handoff: 'Press Send in the app to finish. If it did not open, use Copy message.',
       emailLabel: 'Email', whatsappLabel: 'WhatsApp', linkedinLabel: 'LinkedIn', locationLabel: 'Location',
       linkedinText: 'Saleh Salama',
       location: 'Benha & Cairo, Egypt'
@@ -1541,14 +1606,20 @@ const I18N = {
     contact: {
       kicker: 'تواصل',
       title: 'لنتحدث',
-      intro: 'لديك وظيفة أو مشروع أو سؤال عن SAP FI/CO؟ أرسل لي رسالة.',
-      name: 'الاسم', email: 'البريد الإلكتروني', message: 'الرسالة', send: 'إرسال الرسالة',
-      namePh: 'اسمك', emailPh: 'you@example.com', messagePh: 'كيف يمكنني مساعدتك؟',
-      sending: 'جارٍ الإرسال…',
-      success: 'شكرًا لك! تم إرسال رسالتك وسأرد عليك قريبًا.',
-      error: 'تعذّر إرسال الرسالة. من فضلك راسلني مباشرة على Salamasaleh3@gmail.com.',
-      mailto: 'سيفتح تطبيق البريد لديك ومعه رسالتك. إذا لم يفتح، راسلني على Salamasaleh3@gmail.com.',
-      invalid: 'من فضلك اكتب اسمك وبريدًا إلكترونيًا صحيحًا ورسالتك.',
+      intro: 'عندك فرصة عمل في SAP أو مشروع مستقل أو استفسار؟ اكتب لي التفاصيل.',
+      request: 'نوع الطلب', job: 'وظيفة SAP', project: 'مشروع مستقل', other: 'استفسار آخر',
+      name: 'الاسم', email: 'البريد الإلكتروني', reply: 'البريد الإلكتروني (اختياري لواتساب)', message: 'الرسالة',
+      namePh: 'اسمك', emailPh: 'you@example.com', messagePh: 'اكتب تفاصيل طلبك هنا',
+      note: 'اختر التطبيق، ثم راجع الرسالة واضغط على «إرسال» داخله.',
+      openWA: 'فتح واتساب', openMail: 'فتح البريد', copy: 'نسخ الرسالة',
+      needType: 'اختر نوع الطلب.', needName: 'اكتب اسمك.',
+      needEmail: 'اكتب عنوان بريدك الإلكتروني للمتابعة عبر البريد.',
+      badEmail: 'تأكد من صحة البريد الإلكتروني، مثل name@example.com.',
+      needMessage: 'اكتب رسالتك أولًا.',
+      copied: 'تم نسخ الرسالة. يمكنك لصقها في واتساب أو البريد.',
+      manual: 'حدّد النص أدناه وانسخه، ثم الصقه في التطبيق.',
+      longDraft: 'قد يختصر التطبيق هذه الرسالة لطولها. انسخ النص الكامل أدناه وافتح رابط واتساب أو البريد المباشر في قسم التواصل، ثم الصقه هناك.',
+      handoff: 'أكمل الإرسال داخل التطبيق. إذا لم يفتح، اضغط على «نسخ الرسالة».',
       emailLabel: 'البريد الإلكتروني', whatsappLabel: 'واتساب', linkedinLabel: 'لينكدإن', locationLabel: 'الموقع',
       linkedinText: 'Saleh Salama',
       location: 'بنها والقاهرة، مصر'
@@ -1621,7 +1692,7 @@ const I18N = {
    • Language toggle EN / AR with full RTL (texts come from js/content.js)
    • Renders stats, strengths, timeline, skills, certificates, T-code table, quiz
    • Count-up numbers, fade-in on scroll, active nav link, mobile menu
-   • Site search, contact form (Formspree or mailto fallback)
+   • Site search, contact drafts via WhatsApp or email
    You normally only need to edit js/content.js.
    ===================================================================== */
 {
@@ -1642,6 +1713,9 @@ const I18N = {
 
   /* ---------- icons (simple stroke SVGs) ---------- */
   const ICONS = {
+    briefcase: '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12q9 4 18 0M12 13v3"/>',
+    layers: '<path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>',
+    copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
     globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
     download: '<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>',
@@ -1684,6 +1758,8 @@ const I18N = {
   };
 
   function applyLanguage(next) {
+    const formRect = form.getBoundingClientRect();
+    const readingForm = formRect.top < innerHeight && formRect.bottom > header.offsetHeight;
     // Identify the answer being read before translated content changes the layout.
     const visibleAnswer = $$('.fq details[open]').find(el => {
       const rect = el.getBoundingClientRect();
@@ -1713,11 +1789,16 @@ const I18N = {
     renderTable();
     renderQuiz();
     renderContact();
+    clearContactFeedback();
     renderCaseFeedback();
     mountQuestions(visibleAnswer);
+    if (readingForm) requestAnimationFrame(() => {
+      window.scrollBy({ top: form.getBoundingClientRect().top - Math.min(formRect.top, header.offsetHeight + 16), behavior: 'instant' });
+    });
     buildSearchIndex();
     updateActiveLink();
     observeReveals();
+    onScroll();
   }
 
   /* ---------- 2. stats with count-up ---------- */
@@ -1930,44 +2011,106 @@ const I18N = {
 
   const form = $('#contact-form');
   const status = $('#form-status');
-  const setStatus = (msg, kind) => { status.textContent = msg; status.className = 'form-status' + (kind ? ' ' + kind : ''); };
+  const manualDraft = $('#manual-draft');
+  const fields = form.elements;
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const data = new FormData(form);
-    const name = String(data.get('name') || '').trim();
-    const email = String(data.get('email') || '').trim();
-    const message = String(data.get('message') || '').trim();
-    if (data.get('_gotcha')) return; // spam bot
-    if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setStatus(t('contact.invalid'), 'err'); return; }
+  function contactStatus(key, kind = '') {
+    status.textContent = key ? t('contact.' + key) : '';
+    status.className = 'form-status ' + kind;
+  }
 
-    const usesFormspree = SITE.formspreeId && SITE.formspreeId !== 'YOUR_FORM_ID';
-    if (!usesFormspree) {
-      // Fallback: open the visitor's email app with the message ready
-      const subject = encodeURIComponent('Website message from ' + name);
-      const body = encodeURIComponent(message + '\n\n— ' + name + ' (' + email + ')');
-      setStatus(t('contact.mailto'), 'ok');
-      window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+  function clearContactFeedback() {
+    contactStatus('');
+    manualDraft.hidden = true;
+    manualDraft.value = '';
+    $('#contact-error', form)?.remove();
+    $$('[aria-invalid]', form).forEach(el => {
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('aria-describedby');
+    });
+  }
+
+  function invalidContact(field, key) {
+    const error = document.createElement('span');
+    error.id = 'contact-error';
+    error.className = 'form-status err';
+    error.setAttribute('role', 'alert');
+    error.textContent = t('contact.' + key);
+    const group = field.closest('fieldset');
+    (group || field.closest('.contact-details') || field.closest('label')).after(error);
+    (group ? $$('input', group) : [field]).forEach(el => {
+      el.setAttribute('aria-invalid', 'true');
+      el.setAttribute('aria-describedby', error.id);
+    });
+    field.focus();
+    field.scrollIntoView({ block: 'center' });
+  }
+
+  function showManualDraft(body, key) {
+    contactStatus(key);
+    manualDraft.hidden = false;
+    manualDraft.value = body;
+    manualDraft.focus();
+    manualDraft.select();
+    manualDraft.scrollIntoView({ block: 'center' });
+  }
+
+  function openContactDraft(url) {
+    const link = document.createElement('a');
+    link.href = url;
+    if (url.startsWith('https:')) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+    document.body.append(link);
+    link.click();
+    link.remove();
+  }
+
+  async function prepareContact(channel) {
+    clearContactFeedback();
+    const request = fields.request.value;
+    const name = fields.namedItem('name').value.trim();
+    const email = fields.email.value.trim();
+    const message = fields.message.value.trim();
+    if (!request) return invalidContact(fields.request[0], 'needType');
+    if (!name) return invalidContact(fields.namedItem('name'), 'needName');
+    if (!email && channel === 'email') return invalidContact(fields.email, 'needEmail');
+    if (email && (!fields.email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+      return invalidContact(fields.email, 'badEmail');
+    }
+    if (!message) return invalidContact(fields.message, 'needMessage');
+
+    const topic = t('contact.' + request);
+    const lines = [t('contact.request') + ': ' + topic, t('contact.name') + ': ' + name];
+    if (email) lines.push(t('contact.email') + ': ' + email);
+    lines.push('', message);
+    const body = lines.join('\n');
+    if (channel === 'copy') {
+      try {
+        await navigator.clipboard.writeText(body);
+        contactStatus('copied', 'ok');
+      } catch {
+        showManualDraft(body, 'manual');
+      }
       return;
     }
 
-    const btn = $('button[type="submit"]', form);
-    btn.disabled = true;
-    setStatus(t('contact.sending'));
-    try {
-      const res = await fetch('https://formspree.io/f/' + encodeURIComponent(SITE.formspreeId), {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: data
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      form.reset();
-      setStatus(t('contact.success'), 'ok');
-    } catch (err) {
-      setStatus(t('contact.error'), 'err');
-    } finally {
-      btn.disabled = false;
-    }
+    const url = channel === 'whatsapp'
+      ? SITE.whatsapp + '?text=' + encodeURIComponent(body)
+      : 'mailto:' + SITE.email + '?subject=' + encodeURIComponent(topic + ' — ' + name)
+        + '&body=' + encodeURIComponent(body.replace(/\n/g, '\r\n'));
+    // Some clients truncate long URLs. Keep the full draft available for pasting.
+    if (url.length > 2000) return showManualDraft(body, 'longDraft');
+    contactStatus('handoff');
+    openContactDraft(url);
+  }
+
+  // Only an explicit channel choice should open another app.
+  form.addEventListener('submit', e => e.preventDefault());
+  form.addEventListener('input', clearContactFeedback);
+  $$('[data-channel]', form).forEach(button => {
+    button.addEventListener('click', () => prepareContact(button.dataset.channel));
   });
 
   /* ---------- CV links ---------- */
@@ -1989,9 +2132,12 @@ const I18N = {
   const onScroll = () => {
     const y = window.scrollY;
     header.classList.toggle('scrolled', y > 10);
-    toTop.classList.toggle('show', y > 700);
+    const bounds = form.getBoundingClientRect();
+    const overlapsForm = bounds.top < innerHeight - 22 && bounds.bottom > innerHeight - 70;
+    toTop.classList.toggle('show', y > 700 && !overlapsForm);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
   onScroll();
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
 
